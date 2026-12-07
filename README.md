@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>🦊 FurryMCP</h1>
+  <h1>🦊 FurryMCP 🦊</h1>
 
   <img width="25%" height="25%" alt="FurryMCP Lavender Wolf Mascot Logo" src="https://github.com/user-attachments/assets/89ac199f-b5b4-40de-85fd-4c4c3312ed09" />
 
