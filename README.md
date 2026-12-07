@@ -1,8 +1,5 @@
 <div align="center">
-  <h1>🦊 FurryMCP 🦊</h1>
-
-  <img width="25%" height="25%" alt="FurryMCP Lavender Wolf Mascot Logo" src="https://github.com/user-attachments/assets/89ac199f-b5b4-40de-85fd-4c4c3312ed09" />
-
+  <h1>🦊 FurryMCP</h1>
   <p><strong>A friendly Rust MCP server for Web3 security reviews.</strong></p>
   <p>Find possible bugs. Check them carefully. Prove them locally.</p>
   <pre>
