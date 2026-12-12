@@ -1,3 +1,0 @@
-[workspace]
-members = ["programs/furry_vault"]
-resolver = "2"
