@@ -1,0 +1,3528 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-11",
+  "inventory_source": "https://docs.ziion.org/llms.txt",
+  "release_baseline": "ZIION 23.2 documentation",
+  "entry_count": 143,
+  "category_count": 14,
+  "categories": [
+    {
+      "id": "protocol-tools",
+      "name": "Protocol Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "entries": 11
+    },
+    {
+      "id": "evm-tools",
+      "name": "EVM Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "entries": 12
+    },
+    {
+      "id": "automated-evm-tools",
+      "name": "Automated EVM Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/automated-evm-tools",
+      "entries": 4
+    },
+    {
+      "id": "evm-fuzzers",
+      "name": "EVM Fuzzers",
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-fuzzers",
+      "entries": 1
+    },
+    {
+      "id": "rust-tools",
+      "name": "Rust Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "entries": 9
+    },
+    {
+      "id": "rust-automated-tools",
+      "name": "Rust Automated Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "entries": 11
+    },
+    {
+      "id": "rust-fuzzers",
+      "name": "Rust Fuzzers",
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-fuzzers",
+      "entries": 3
+    },
+    {
+      "id": "go-tools",
+      "name": "Go Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "entries": 7
+    },
+    {
+      "id": "reverse-engineering-tools",
+      "name": "Reverse Engineering Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "entries": 6
+    },
+    {
+      "id": "cloud-audit-tools",
+      "name": "Cloud Audit Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "entries": 11
+    },
+    {
+      "id": "web-audit-tools",
+      "name": "Web Audit Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "entries": 20
+    },
+    {
+      "id": "iot-audit-tools",
+      "name": "IoT Audit Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "entries": 14
+    },
+    {
+      "id": "general-tools",
+      "name": "General Tools",
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "entries": 13
+    },
+    {
+      "id": "vscodium-extensions",
+      "name": "VSCodium Extensions",
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "entries": 21
+    }
+  ],
+  "coverage_note": "Coverage means every official documentation entry has a native, safe-CLI, guided, environment, or IDE-extension integration. It does not mean every package can be safely executed through MCP.",
+  "tools": [
+    {
+      "id": "protocol-tools-algorand-sandbox",
+      "name": "Algorand Sandbox",
+      "category": "Protocol Tools",
+      "description": "A fast way to create and configure an Algorand development environment with Algod and Indexer.",
+      "website": "https://github.com/algorand/sandbox",
+      "official_commands": [
+        "cd ~/.sandbox && ./sandbox -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "sandbox"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "service_or_template",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-anchor-cli",
+      "name": "Anchor-cli",
+      "category": "Protocol Tools",
+      "description": "Command-line interface for Anchor Protocol.",
+      "website": "https://github.com/Anchor-Protocol/anchorcli",
+      "official_commands": [
+        "anchor -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [
+        "The official entry links Anchor-Protocol/anchorcli (Terra Anchor Protocol), not the Solana Anchor framework. FurryMCP run_poc supports Solana Anchor only."
+      ],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "anchor"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-chainbridge",
+      "name": "Chainbridge",
+      "category": "Protocol Tools",
+      "description": "Modular Multi-Directional Blockchain Bridge to interact with Multiple Networks; Ethereum, Ethereum Classic, Substrate, based chains.",
+      "website": "https://github.com/ChainSafe/ChainBridge",
+      "official_commands": [
+        "chainbridge -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "chainbridge"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "service_or_template",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-kurtosis-client",
+      "name": "Kurtosis Client",
+      "category": "Protocol Tools",
+      "description": "Kurtosis is a platform for orchestrating distributed system environments, allowing easy creation and manipulation of stage-appropriate deployments across the early stages of the development cycle (prototyping, testing).",
+      "website": "https://docs.kurtosis.com/explanations/what-is-kurtosis",
+      "official_commands": [
+        "kurtosis -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "kurtosis"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-near-cli",
+      "name": "Near-cli",
+      "category": "Protocol Tools",
+      "description": "General purpose command line tools for interacting with NEAR Protocol.",
+      "website": "https://github.com/near/near-cli",
+      "official_commands": [
+        "near -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "near"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-polkadot",
+      "name": "Polkadot",
+      "category": "Protocol Tools",
+      "description": "Local Polkadot-JS Node.",
+      "website": "https://github.com/paritytech/polkadot",
+      "official_commands": [
+        "polkadot -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "polkadot"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "service_or_template",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-polkadot-js-local",
+      "name": "Polkadot-JS (Local)",
+      "category": "Protocol Tools",
+      "description": "Local Polkadot-JS Node.",
+      "website": "https://github.com/polkadot-js/apps",
+      "official_commands": [
+        "Polkadot-JS.AppImage",
+        "polkadotJS"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [
+        "If the web interface doesn't show up immediately in the arm64 version, simply wait a few seconds while the server is starting and refresh the page."
+      ],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "Polkadot-JS.AppImage",
+        "polkadotJS"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-polygon-cli",
+      "name": "Polygon-cli",
+      "category": "Protocol Tools",
+      "description": "A Swiss Army knife of blockchain tools.",
+      "website": "https://github.com/maticnetwork/polygon-cli",
+      "official_commands": [
+        "polycli -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "polycli"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-solana-cli",
+      "name": "Solana-cli",
+      "category": "Protocol Tools",
+      "description": "Solana Command-line interface to interact with a Solana cluster.",
+      "website": "https://docs.solana.com/cli/conventions",
+      "official_commands": [
+        "solana -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "solana",
+        "solana-test-validator"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "native",
+      "mcp_integration": "run_poc",
+      "integration_note": "Use the existing native FurryMCP adapter. It preserves local-only proof, bounded execution, and honest status reporting."
+    },
+    {
+      "id": "protocol-tools-substrate-front-end",
+      "name": "Substrate Front End",
+      "category": "Protocol Tools",
+      "description": "A Polkadot.js API + React-based template for building Substrate Front Ends.",
+      "website": "https://github.com/substrate-developer-hub/substrate-front-end-template",
+      "official_commands": [
+        "cd ~/.substrate-front-end-template && yarn start"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "protocol-tools-substrate-node-template",
+      "name": "Substrate Node Template",
+      "category": "Protocol Tools",
+      "description": "A new FRAME-based substrate node ready for hacking.",
+      "website": "https://github.com/substrate-developer-hub/substrate-node-template",
+      "official_commands": [
+        "node-template --dev"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/protocol-tools",
+      "executables": [
+        "node-template"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "service_or_template",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-brownie",
+      "name": "Brownie",
+      "category": "EVM Tools",
+      "description": "Brownie is a Python-based development and testing framework for smart contracts targeting the Ethereum Virtual Machine.",
+      "website": "https://github.com/eth-brownie/brownie",
+      "official_commands": [
+        "brownie -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "brownie"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-certora-cli",
+      "name": "Certora-cli",
+      "category": "EVM Tools",
+      "description": "Command-line interface for Certora Prover.",
+      "website": "https://docs.certora.com",
+      "official_commands": [
+        "certora-cli --help"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "certora-cli",
+        "certoraRun"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-foundry",
+      "name": "Foundry",
+      "category": "EVM Tools",
+      "description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
+      "website": "https://github.com/foundry-rs/foundry",
+      "official_commands": [
+        "cast -h",
+        "forge -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "forge",
+        "cast",
+        "anvil"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "native",
+      "mcp_integration": "foundry_test / run_poc",
+      "integration_note": "Use the existing native FurryMCP adapter. It preserves local-only proof, bounded execution, and honest status reporting."
+    },
+    {
+      "id": "evm-tools-ganache-cli",
+      "name": "Ganache-cli",
+      "category": "EVM Tools",
+      "description": "A tool for creating a local blockchain for fast Ethereum development.",
+      "website": "https://github.com/trufflesuite/ganache",
+      "official_commands": [
+        "ganache --help"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "ganache"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "service_or_template",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-ganache-ui",
+      "name": "Ganache UI",
+      "category": "EVM Tools",
+      "description": "Personal blockchain for Ethereum development.",
+      "website": "https://github.com/trufflesuite/ganache-ui",
+      "official_commands": [
+        "ganache-2.6.0.AppImage"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "ganache-2.6.0.AppImage"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-geth-go-ethereum",
+      "name": "Geth (Go-Ethereum)",
+      "category": "EVM Tools",
+      "description": "Official Go implementation of the Ethereum protocol.",
+      "website": "https://github.com/ethereum/go-ethereum",
+      "official_commands": [
+        "geth -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "geth"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "service_or_template",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-hevm",
+      "name": "HEVM",
+      "category": "EVM Tools",
+      "description": "Debug, fuzz, or symbolically execute local code or mainnet state with a testing-oriented EVM.",
+      "website": "https://github.com/ethereum/hevm",
+      "official_commands": [
+        "hevm -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "hevm"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-remix-ide-local",
+      "name": "Remix IDE (Local)",
+      "category": "EVM Tools",
+      "description": "Remix is a browser-based compiler and IDE that enables users to build Ethereum contracts with Solidity language and to debug transactions.",
+      "website": "https://github.com/ethereum/remix-project",
+      "official_commands": [
+        "docker pull remixproject/remix-ide:latest && docker run -p 8080:80 remixproject/remix-ide:latest & firefox http://127.0.0.1:8080",
+        "cd ~/.remix && nx serve & firefox http://localhost:8080"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-scribble",
+      "name": "Scribble",
+      "category": "EVM Tools",
+      "description": "A Solidity runtime verification tool for property-based testing.",
+      "website": "https://github.com/ConsenSys/scribble",
+      "official_commands": [
+        "scribble -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "scribble"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-scribble-generator",
+      "name": "Scribble-Generator",
+      "category": "EVM Tools",
+      "description": "Scribble generator is an add-on utility for the Scribble specification language.",
+      "website": "https://github.com/ConsenSys/scribble",
+      "official_commands": [
+        "scribble-generate --help"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "scribble-generate"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-solc-select",
+      "name": "Solc-Select",
+      "category": "EVM Tools",
+      "description": "Manage and switch between Solidity compiler versions.",
+      "website": "https://github.com/crytic/solc-select",
+      "official_commands": [
+        "solc-select --help"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [
+        "For the **arm64** version of **ZIION**, we use our own ziion-cli, as solc-select still isn't compatible with arm64 versions of solc. For more info on arm64, please type `ziion solc-select --help`."
+      ],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "solc-select",
+        "ziion"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "evm-tools-truffle",
+      "name": "Truffle",
+      "category": "EVM Tools",
+      "description": "Truffle is a development environment, testing framework and asset pipeline for Ethereum, aiming to make life as an Ethereum developer easier.",
+      "website": "https://github.com/trufflesuite/truffle",
+      "official_commands": [
+        "truffle -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-tools",
+      "executables": [
+        "truffle"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "automated-evm-tools-manticore",
+      "name": "Manticore",
+      "category": "Automated EVM Tools",
+      "description": "Manticore is a symbolic execution tool for analysis of smart contracts and binaries.",
+      "website": "https://github.com/trailofbits/manticore",
+      "official_commands": [
+        "manticore -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [
+        "Currently, there is an issue with Manticore and Python 3.10 on arm64 that isn't fixed yet."
+      ],
+      "source_page": "https://docs.ziion.org/discover-the-tools/automated-evm-tools",
+      "executables": [
+        "manticore"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "manticore",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "automated-evm-tools-mythril",
+      "name": "Mythril",
+      "category": "Automated EVM Tools",
+      "description": "Security analysis tool for EVM bytecode. Supports smart contracts built for Ethereum, Hedera, Quorum, Vechain, Roostock, Tron and other EVM-compatible blockchains.",
+      "website": "https://github.com/ConsenSys/mythril",
+      "official_commands": [
+        "myth -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/automated-evm-tools",
+      "executables": [
+        "myth"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "native",
+      "mcp_integration": "mythril_scan / static_analysis",
+      "integration_note": "Use the existing native FurryMCP adapter. It preserves local-only proof, bounded execution, and honest status reporting."
+    },
+    {
+      "id": "automated-evm-tools-slither",
+      "name": "Slither",
+      "category": "Automated EVM Tools",
+      "description": "Slither is a Solidity static analysis framework written in Python 3.",
+      "website": "https://github.com/crytic/slither",
+      "official_commands": [
+        "slither -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/automated-evm-tools",
+      "executables": [
+        "slither"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "native",
+      "mcp_integration": "slither_scan / static_analysis",
+      "integration_note": "Use the existing native FurryMCP adapter. It preserves local-only proof, bounded execution, and honest status reporting."
+    },
+    {
+      "id": "automated-evm-tools-solgraph",
+      "name": "Solgraph",
+      "category": "Automated EVM Tools",
+      "description": "Visualize Solidity control flow for smart contract security analysis.",
+      "website": "https://github.com/raineorshine/solgraph",
+      "official_commands": [
+        "solgraph -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/automated-evm-tools",
+      "executables": [
+        "solgraph"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "solgraph",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "evm-fuzzers-echidna",
+      "name": "Echidna",
+      "category": "EVM Fuzzers",
+      "description": "Echidna is a Haskell program designed for fuzzing/property-based testing of Ethereum smarts contracts.",
+      "website": "https://github.com/crytic/echidna",
+      "official_commands": [
+        "echidna-test -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/evm-fuzzers",
+      "executables": [
+        "echidna"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "echidna",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-tools-clippy",
+      "name": "Clippy",
+      "category": "Rust Tools",
+      "description": "Numerous lints to catch common mistakes and improve your Rust code.",
+      "website": "https://github.com/rust-lang/rust-clippy",
+      "official_commands": [
+        "cargo clippy -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-clippy"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_clippy",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-tools-depdive",
+      "name": "Depdive",
+      "category": "Rust Tools",
+      "description": "Depdive is a Rust dependency analysis tool, that provides various analysis metrics.",
+      "website": "https://github.com/diem/whackadep/tree/main/depdive",
+      "official_commands": [
+        "depdive -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-depdive"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-tools-expand",
+      "name": "Expand",
+      "category": "Rust Tools",
+      "description": "Subcommand to show result of macro expansion.",
+      "website": "https://github.com/dtolnay/cargo-expand",
+      "official_commands": [
+        "cargo expand -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-expand"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-tools-fix",
+      "name": "Fix",
+      "category": "Rust Tools",
+      "description": "Automatically apply the suggestions made by rustc.",
+      "website": "https://github.com/rust-lang/rustfix",
+      "official_commands": [
+        "cargo fix -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-tools-fmt",
+      "name": "Fmt",
+      "category": "Rust Tools",
+      "description": "A tool for formatting Rust code according to style guidelines.",
+      "website": "https://github.com/rust-lang/rustfmt",
+      "official_commands": [
+        "cargo fmt -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-fmt"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_fmt",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-tools-generate",
+      "name": "Generate",
+      "category": "Rust Tools",
+      "description": "cargo-generate is a developer tool to help you get up and running quickly with a new Rust project by leveraging a pre-existing git repository as a template.",
+      "website": "https://github.com/cargo-generate/cargo-generate",
+      "official_commands": [
+        "cargo generate -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-generate"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-tools-rustfilt",
+      "name": "Rustfilt",
+      "category": "Rust Tools",
+      "description": "Demangle Rust symbol names using rustc-demangle.",
+      "website": "https://github.com/luser/rustfilt",
+      "official_commands": [
+        "rustfilt --help"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "rustfilt"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-tools-spellcheck",
+      "name": "Spellcheck",
+      "category": "Rust Tools",
+      "description": "Checks all your documentation for spelling and grammar mistakes with hunspell and a nlprule based checker for grammar.",
+      "website": "https://github.com/drahnr/cargo-spellcheck",
+      "official_commands": [
+        "cargo spellcheck -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-spellcheck"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-tools-sweep",
+      "name": "Sweep",
+      "category": "Rust Tools",
+      "description": "A cargo subcommand for cleaning up unused build files generated by Cargo.",
+      "website": "https://github.com/holmgr/cargo-sweep",
+      "official_commands": [
+        "cargo sweep -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-tools",
+      "executables": [
+        "cargo-sweep"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-automated-tools-audit",
+      "name": "Audit",
+      "category": "Rust Automated Tools",
+      "description": "Audit Cargo.lock files for crates with security vulnerabilities reported to the RustSec Advisory Database.",
+      "website": "https://github.com/RustSec/rustsec/tree/main/cargo-audit",
+      "official_commands": [
+        "cargo audit -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-audit"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_audit",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-automated-tools-deny",
+      "name": "Deny",
+      "category": "Rust Automated Tools",
+      "description": "Cargo plugin for linting your dependencies",
+      "website": "https://github.com/EmbarkStudios/cargo-deny",
+      "official_commands": [
+        "cargo deny -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-deny"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_deny",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-automated-tools-depgraph",
+      "name": "DepGraph",
+      "category": "Rust Automated Tools",
+      "description": "Cargo subcommand for building dependency graphs of Rust projects.",
+      "website": "https://github.com/jplatte/cargo-depgraph",
+      "official_commands": [
+        "cargo depgraph -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-depgraph"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_depgraph",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-automated-tools-geiger",
+      "name": "Geiger",
+      "category": "Rust Automated Tools",
+      "description": "Detects usage of unsafe Rust in a Rust crate and its dependencies.",
+      "website": "https://github.com/rust-secure-code/cargo-geiger",
+      "official_commands": [
+        "cargo geiger -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-geiger"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_geiger",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-automated-tools-llvm-cov",
+      "name": "LLVM-Cov",
+      "category": "Rust Automated Tools",
+      "description": "Cargo subcommand to easily use LLVM source-based code coverage (-C instrument-coverage).",
+      "website": "https://github.com/taiki-e/cargo-llvm-cov",
+      "official_commands": [
+        "cargo llvm-cov -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-llvm-cov"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-automated-tools-miri",
+      "name": "MIRI",
+      "category": "Rust Automated Tools",
+      "description": "An interpreter for Rust's mid-level intermediate representation.",
+      "website": "https://github.com/m-cat/cargo-deps",
+      "official_commands": [
+        "cargo +nightly miri -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-miri"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-automated-tools-outdated",
+      "name": "Outdated",
+      "category": "Rust Automated Tools",
+      "description": "A cargo subcommand for displaying when Rust dependencies are out of date.",
+      "website": "https://github.com/kbknapp/cargo-outdated",
+      "official_commands": [
+        "cargo outdated -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-outdated"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_outdated",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-automated-tools-siderophile",
+      "name": "Siderophile",
+      "category": "Rust Automated Tools",
+      "description": "Siderophile finds the “most unsafe” functions in your Rust codebase, so you can fuzz them or refactor them out entirely.",
+      "website": "https://github.com/trailofbits/siderophile",
+      "official_commands": [
+        "siderophile -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "siderophile"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-automated-tools-soteria",
+      "name": "Soteria",
+      "category": "Rust Automated Tools",
+      "description": "Dedicated scanner for Solana programs that finds common security vulnerabilities.",
+      "website": "https://www.sec3.dev/blog/soteria-a-vulnerability-scanner-for-solana-smart-contracts",
+      "official_commands": [
+        "soteria -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "soteria"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-automated-tools-tarpaulin",
+      "name": "Tarpaulin",
+      "category": "Rust Automated Tools",
+      "description": "A code coverage tool for Rust projects",
+      "website": "https://github.com/xd009642/tarpaulin",
+      "official_commands": [
+        "cargo tarpaulin -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo-tarpaulin"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-automated-tools-tree",
+      "name": "Tree",
+      "category": "Rust Automated Tools",
+      "description": "Detects usage of unsafe Rust in a Rust crate and its dependencies.",
+      "website": "https://github.com/sfackler/cargo-tree",
+      "official_commands": [
+        "cargo tree -h"
+      ],
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-automated-tools",
+      "executables": [
+        "cargo"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "cargo_tree",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "rust-fuzzers-afl-rs",
+      "name": "AFL.rs",
+      "category": "Rust Fuzzers",
+      "description": "Fuzzing Rust code with American Fuzzy Loop.",
+      "website": "https://github.com/rust-fuzz/afl.rs",
+      "official_commands": [
+        "cargo afl -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-fuzzers",
+      "executables": [
+        "cargo-afl"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-fuzzers-fuzz",
+      "name": "Fuzz",
+      "category": "Rust Fuzzers",
+      "description": "A cargo subcommand for fuzzing with libFuzzer.",
+      "website": "https://github.com/rust-fuzz/cargo-fuzz",
+      "official_commands": [
+        "cargo fuzz --help"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-fuzzers",
+      "executables": [
+        "cargo-fuzz"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "rust-fuzzers-honggfuzz-rs",
+      "name": "Honggfuzz-rs",
+      "category": "Rust Fuzzers",
+      "description": "Fuzz your Rust code with Google-developed Honggfuzz!",
+      "website": "https://github.com/rust-fuzz/honggfuzz-rs",
+      "official_commands": [],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/rust-fuzzers",
+      "executables": [
+        "honggfuzz",
+        "hfuzz"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "go-tools-errcheck",
+      "name": "ErrCheck",
+      "category": "Go Tools",
+      "description": "errcheck is a program for checking for unchecked errors in go programs.",
+      "website": "https://github.com/kisielk/errcheck",
+      "official_commands": [
+        "errcheck --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "errcheck"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "errcheck",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "go-tools-go-geiger",
+      "name": "Go-Geiger",
+      "category": "Go Tools",
+      "description": "Static code analysis tool to find unsafe usages in Go packages and their dependencies",
+      "website": "https://github.com/jlauinger/go-geiger",
+      "official_commands": [
+        "go-geiger -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "go-geiger"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "go_geiger",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "go-tools-golangci-lint",
+      "name": "Golangci-lint",
+      "category": "Go Tools",
+      "description": "Fast linters Runner for Go.",
+      "website": "https://github.com/golangci/golangci-lint",
+      "official_commands": [
+        "golangci-lint -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "golangci-lint"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "golangci_lint",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "go-tools-gosec",
+      "name": "GoSec",
+      "category": "Go Tools",
+      "description": "Inspects source code for security problems by scanning the Go AST.",
+      "website": "https://github.com/securego/gosec",
+      "official_commands": [
+        "gosec -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "gosec"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "gosec",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "go-tools-nancy",
+      "name": "Nancy",
+      "category": "Go Tools",
+      "description": "A tool to check for vulnerabilities in your Golang dependencies, powered by Sonatype OSS Index.",
+      "website": "https://github.com/sonatype-nexus-community/nancy",
+      "official_commands": [
+        "nancy -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "nancy"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "nancy",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "go-tools-staticcheck",
+      "name": "StaticCheck",
+      "category": "Go Tools",
+      "description": "Staticcheck is a state of the art linter for the Go programming language.",
+      "website": "https://github.com/dominikh/go-tools",
+      "official_commands": [
+        "staticcheck -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "staticcheck"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "staticcheck",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "go-tools-unconvert",
+      "name": "Unconvert",
+      "category": "Go Tools",
+      "description": "Remove unnecessary type conversions from Go source.",
+      "website": "https://github.com/mdempsky/unconvert",
+      "official_commands": [
+        "unconvert -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/go-tools",
+      "executables": [
+        "unconvert"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "safe_cli",
+      "mcp_integration": "ziion_run",
+      "adapter": "unconvert",
+      "integration_note": "Run through ziion_run with a fixed argument profile and an allowed-root-confined local path. Output is untrusted scanner evidence, not a confirmed finding."
+    },
+    {
+      "id": "reverse-engineering-tools-delve",
+      "name": "Delve",
+      "category": "Reverse Engineering Tools",
+      "description": "Delve is a debugger for the Go programming language.",
+      "website": "https://github.com/go-delve/delve",
+      "official_commands": [
+        "dlv -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "executables": [
+        "dlv"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "reverse-engineering-tools-gdb-with-gef",
+      "name": "GDB with GEF",
+      "category": "Reverse Engineering Tools",
+      "description": "GEF (GDB Enhanced Features) - a modern experience for GDB with advanced debugging capabilities for exploit devs & reverse engineers on Linux.",
+      "website": "https://github.com/hugsy/gef",
+      "official_commands": [
+        "gdb -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "executables": [
+        "gdb"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "reverse-engineering-tools-ghidra-with-wasm-plugin",
+      "name": "Ghidra with WASM plugin",
+      "category": "Reverse Engineering Tools",
+      "description": "Ghidra is a software reverse engineering (SRE) framework.",
+      "website": "https://github.com/NationalSecurityAgency/ghidra",
+      "official_commands": [
+        "~/.ghidra/ghidraRun"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "executables": [
+        "ghidra"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "reverse-engineering-tools-radare2",
+      "name": "Radare2",
+      "category": "Reverse Engineering Tools",
+      "description": "UNIX-like reverse engineering framework and command-line toolset.",
+      "website": "https://github.com/radareorg/radare2",
+      "official_commands": [
+        "r2 -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "executables": [
+        "radare2",
+        "r2"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "reverse-engineering-tools-webassembly-binary-toolkit-wabt",
+      "name": "WebAssembly Binary Toolkit (WABT)",
+      "category": "Reverse Engineering Tools",
+      "description": "These tools are intended for use in (or for development of) toolchains or other systems that want to manipulate WebAssembly files.",
+      "website": "https://github.com/WebAssembly/wabt",
+      "official_commands": [
+        "cd ~/.wabt/bin"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "executables": [
+        "wasm2wat",
+        "wat2wasm",
+        "wasm-objdump"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "reverse-engineering-tools-wasmdec",
+      "name": "WASMdeC",
+      "category": "Reverse Engineering Tools",
+      "description": "WebAssembly to C decompiler.",
+      "website": "https://github.com/wwwg/wasmdec",
+      "official_commands": [
+        "-h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/reverse-engineering-tools",
+      "executables": [
+        "wasmdec"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "cli",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-alibaba-cli-aliyun",
+      "name": "Alibaba CLI (aliyun)",
+      "category": "Cloud Audit Tools",
+      "description": "The Alibaba Cloud CLI is a tool to manage and use Alibaba Cloud resources through a command line interface.",
+      "website": "https://github.com/aliyun/aliyun-cli",
+      "official_commands": [
+        "aliyun --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "aliyun"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-aws-cli",
+      "name": "AWS CLI",
+      "category": "Cloud Audit Tools",
+      "description": "Universal Command Line Interface for Amazon Web Services.",
+      "website": "https://github.com/aws/aws-cli",
+      "official_commands": [
+        "aws help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "aws"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-azure-cli",
+      "name": "Azure CLI",
+      "category": "Cloud Audit Tools",
+      "description": "Azure Command-Line Interface",
+      "website": "https://github.com/Azure/azure-cli",
+      "official_commands": [
+        "az --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "az"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-cloudsploit",
+      "name": "CloudSploit",
+      "category": "Cloud Audit Tools",
+      "description": "Cloud Security Posture Management (CSPM).",
+      "website": "https://github.com/aquasecurity/cloudsploit",
+      "official_commands": [
+        "cloudsploit -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "cloudsploit"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-digitalocean-cli",
+      "name": "DigitalOcean CLI",
+      "category": "Cloud Audit Tools",
+      "description": "The official command line interface for the DigitalOcean API.",
+      "website": "https://github.com/digitalocean/doctl",
+      "official_commands": [
+        "doctl --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "doctl"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-google-cloud-cli",
+      "name": "Google Cloud CLI",
+      "category": "Cloud Audit Tools",
+      "description": "The Google Cloud CLI is a set of tools to create and manage Google Cloud resources.",
+      "website": "https://cloud.google.com/sdk/gcloud",
+      "official_commands": [
+        "gcloud help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "gcloud"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-peirates",
+      "name": "Peirates",
+      "category": "Cloud Audit Tools",
+      "description": "Kubernetes Penetration Testing tool.",
+      "website": "https://github.com/inguardians/peirates",
+      "official_commands": [
+        "peirates -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "peirates"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-popeye",
+      "name": "Popeye",
+      "category": "Cloud Audit Tools",
+      "description": "A Kubernetes cluster resource sanitizer.",
+      "website": "https://github.com/derailed/popeye",
+      "official_commands": [
+        "popeye -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "popeye"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-prowler",
+      "name": "Prowler",
+      "category": "Cloud Audit Tools",
+      "description": "Security tool to perform AWS and Azure security best practices assessments.",
+      "website": "https://github.com/prowler-cloud/prowler",
+      "official_commands": [
+        "prowler -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "prowler"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-scoutsuite",
+      "name": "ScoutSuite",
+      "category": "Cloud Audit Tools",
+      "description": "Multi-Cloud Security Auditing Tool.",
+      "website": "https://github.com/nccgroup/ScoutSuite",
+      "official_commands": [
+        "scout -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "scout"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "cloud-audit-tools-steampipe",
+      "name": "SteamPipe",
+      "category": "Cloud Audit Tools",
+      "description": "Use SQL to instantly query your cloud services.",
+      "website": "https://github.com/turbot/steampipe",
+      "official_commands": [
+        "steampipe -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/cloud-audit-tools",
+      "executables": [
+        "steampipe"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-arjun",
+      "name": "Arjun",
+      "category": "Web Audit Tools",
+      "description": "HTTP parameter discovery suite.",
+      "website": "https://github.com/s0md3v/Arjun",
+      "official_commands": [
+        "arjun --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "arjun"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-burp-suite-community",
+      "name": "Burp Suite Community",
+      "category": "Web Audit Tools",
+      "description": "Burp Suite is an integrated platform for performing security testing of web applications.",
+      "website": "https://portswigger.net/",
+      "official_commands": [
+        "burp"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "burpsuite"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-dalfox",
+      "name": "Dalfox",
+      "category": "Web Audit Tools",
+      "description": "Dalfox is a powerful open-source XSS scanner and utility focused on automation.",
+      "website": "https://github.com/hahwul/dalfox",
+      "official_commands": [
+        "dalfox --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "dalfox"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-feroxbuster",
+      "name": "FeroxBuster",
+      "category": "Web Audit Tools",
+      "description": "A fast, simple, recursive content discovery tool written in Rust.",
+      "website": "https://github.com/epi052/feroxbuster",
+      "official_commands": [
+        "feroxbuster --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "feroxbuster"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-ffuf",
+      "name": "Ffuf",
+      "category": "Web Audit Tools",
+      "description": "Fast web fuzzer written in Go.",
+      "website": "https://github.com/ffuf/ffuf",
+      "official_commands": [
+        "ffuf --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "ffuf"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-findomain",
+      "name": "Findomain",
+      "category": "Web Audit Tools",
+      "description": "The fastest and complete solution for domain recognition.",
+      "website": "https://github.com/Findomain/Findomain",
+      "official_commands": [
+        "findomain --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "findomain"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-gau",
+      "name": "GAU",
+      "category": "Web Audit Tools",
+      "description": "Fetch known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, and Common Crawl..",
+      "website": "https://github.com/lc/gau",
+      "official_commands": [
+        "gau --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "gau"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-gitleaks",
+      "name": "GitLeaks",
+      "category": "Web Audit Tools",
+      "description": "Gitleaks is a SAST tool for **detecting** and **preventing** hardcoded secrets like passwords, api keys, and tokens in git repos.",
+      "website": "https://github.com/gitleaks/gitleaks",
+      "official_commands": [
+        "gitleaks --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "gitleaks"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-gittools-dumper-extractor-and-finder",
+      "name": "GitTools - Dumper, Extractor and Finder",
+      "category": "Web Audit Tools",
+      "description": "3 tools for pwn'ing websites with .git repositories.",
+      "website": "https://github.com/internetwache/GitTools",
+      "official_commands": [
+        "gitfinder -h",
+        "gitdumper -h",
+        "extractor -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "GitDumper",
+        "Extractor",
+        "Finder"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-gobuster",
+      "name": "GoBuster",
+      "category": "Web Audit Tools",
+      "description": "Directory/File, DNS and VHost busting tool written in Go.",
+      "website": "https://github.com/OJ/gobuster",
+      "official_commands": [
+        "gobuster --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "gobuster"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-httpx",
+      "name": "httpX",
+      "category": "Web Audit Tools",
+      "description": "HttpX is a fast and multi-purpose HTTP toolkit that allows running multiple probes using the retryablehttp library.",
+      "website": "https://github.com/projectdiscovery/httpx",
+      "official_commands": [
+        "httpx -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "httpx"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-hydra",
+      "name": "Hydra",
+      "category": "Web Audit Tools",
+      "description": "Hydra is a tool to guess/crack valid login/password pairs.",
+      "website": "https://github.com/vanhauser-thc/thc-hydra",
+      "official_commands": [
+        "hydra -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "hydra"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-mitmproxy-mitmdump-and-mitmweb",
+      "name": "mitmproxy, mitmdump & mitmweb",
+      "category": "Web Audit Tools",
+      "description": "An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers:\\\n`mitmproxy` is an interactive, SSL/TLS-capable intercepting proxy with a console interface for HTTP/1, HTTP/2, and WebSockets.\\\n`mitmdump` is the command-line version of mitmproxy. Think tcpdump for HTTP.\\\n`mitmweb` is a web-based interface for mitmproxy.",
+      "website": "https://github.com/mitmproxy/mitmproxy",
+      "official_commands": [
+        "mitmproxy",
+        "mitmdump",
+        "mitmweb"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "mitmproxy",
+        "mitmdump",
+        "mitmweb"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-ngrok",
+      "name": "nGrok",
+      "category": "Web Audit Tools",
+      "description": "Introspected tunnels to localhost.",
+      "website": "https://github.com/inconshreveable/ngrok",
+      "official_commands": [
+        "ngrok --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "ngrok"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-nikto",
+      "name": "Nikto",
+      "category": "Web Audit Tools",
+      "description": "Web Server Scanner.",
+      "website": "https://github.com/sullo/nikto",
+      "official_commands": [
+        "nikto -Help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "nikto"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-nmap",
+      "name": "Nmap",
+      "category": "Web Audit Tools",
+      "description": "The Network Mapper.",
+      "website": "https://github.com/nmap/nmap",
+      "official_commands": [
+        "nmap --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "nmap"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-nuclei",
+      "name": "Nuclei",
+      "category": "Web Audit Tools",
+      "description": "Fast and customizable vulnerability scanner based on simple YAML based DSL.",
+      "website": "https://github.com/projectdiscovery/nuclei",
+      "official_commands": [
+        "nuclei -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "nuclei"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-owasp-zap",
+      "name": "OWASP ZAP",
+      "category": "Web Audit Tools",
+      "description": "Delve is a debugger for the Go programming language.",
+      "website": "https://github.com/zaproxy/zaproxy",
+      "official_commands": [
+        "zap"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "zap.sh",
+        "zaproxy"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-recollapse",
+      "name": "REcollapse",
+      "category": "Web Audit Tools",
+      "description": "REcollapse is a helper tool for black-box regex fuzzing to bypass validations and discover normalizations in web applications.",
+      "website": "https://github.com/0xacb/recollapse",
+      "official_commands": [
+        "recollapse -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "recollapse"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "web-audit-tools-scan4all",
+      "name": "Scan4All",
+      "category": "Web Audit Tools",
+      "description": "Vulnerability Scanner.",
+      "website": "https://github.com/hktalent/scan4all",
+      "official_commands": [
+        "scan4all -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/web-audit-tools",
+      "executables": [
+        "scan4all"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-adb",
+      "name": "ADB",
+      "category": "IoT Audit Tools",
+      "description": "Android Debug Bridge.",
+      "website": "https://developer.android.com/tools/adb",
+      "official_commands": [
+        "adb --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "adb"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-apktool",
+      "name": "APKTool",
+      "category": "IoT Audit Tools",
+      "description": "A Tool to reverse engineer Android APK files.",
+      "website": "https://github.com/iBotPeaches/Apktool",
+      "official_commands": [
+        "apktool -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "apktool"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-binwalk",
+      "name": "BinWalk",
+      "category": "IoT Audit Tools",
+      "description": "Firmware Analysis Tool.",
+      "website": "https://github.com/ReFirmLabs/binwalk",
+      "official_commands": [
+        "binwalk --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "binwalk"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-expliot",
+      "name": "ExplIoT",
+      "category": "IoT Audit Tools",
+      "description": "A Framework for security testing and exploiting IoT products and IoT infrastructure.",
+      "website": "https://github.com/expliot-framework/expliot",
+      "official_commands": [
+        "expliot --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "expliot"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-firmwalker",
+      "name": "FirmWalker",
+      "category": "IoT Audit Tools",
+      "description": "Script for searching the extracted firmware file system for goodies!",
+      "website": "https://github.com/go-delve/delve",
+      "official_commands": [
+        "firmwalker --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "firmwalker.sh",
+        "firmwalker"
+      ],
+      "detection": "path_any",
+      "detection_note": "Any listed alternative is sufficient; PATH presence does not prove configuration or version compatibility.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-frida-and-frida-tools",
+      "name": "Frida & Frida-Tools",
+      "category": "IoT Audit Tools",
+      "description": "Dynamic instrumentation toolkit for developers, reverse-engineers, and security researchers.",
+      "website": "https://github.com/frida/frida",
+      "official_commands": [
+        "frida --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "frida",
+        "frida-ps"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-jadx-cli-and-gui",
+      "name": "JADX CLI & GUI",
+      "category": "IoT Audit Tools",
+      "description": "Dex to Java Decompiler.",
+      "website": "https://github.com/skylot/jadx",
+      "official_commands": [
+        "jadx --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "jadx",
+        "jadx-gui"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-mobsf",
+      "name": "MobSF",
+      "category": "IoT Audit Tools",
+      "description": "Mobile Security Framework (MobSF) is an automated, all-in-one mobile application (Android/iOS/Windows) pen-testing, malware analysis and security assessment framework capable of performing static and dynamic (outside a VM) analysis.",
+      "website": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+      "official_commands": [
+        "mobsf"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-mobsfscan",
+      "name": "MobSFScan",
+      "category": "IoT Audit Tools",
+      "description": "mobsfscan is a static analysis tool that can find insecure code patterns in your Android and iOS source code.",
+      "website": "https://github.com/MobSF/mobsfscan",
+      "official_commands": [
+        "mobsfscan --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "mobsfscan"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-mosquitto",
+      "name": "Mosquitto",
+      "category": "IoT Audit Tools",
+      "description": "Eclipse Mosquitto - An open source MQTT broker.",
+      "website": "https://github.com/eclipse/mosquitto",
+      "official_commands": [
+        "mosquitto -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "mosquitto"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-mqtt-client-shell",
+      "name": "MQTT Client Shell",
+      "category": "IoT Audit Tools",
+      "description": "Text console-based, interactive shell for exercising various tasks associated with MQTT client communications.",
+      "website": "https://github.com/bapowell/python-mqtt-client-shell",
+      "official_commands": [
+        "mqtt-cli"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "mqtt-shell"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-objection",
+      "name": "Objection",
+      "category": "IoT Audit Tools",
+      "description": "Runtime mobile exploration.",
+      "website": "https://github.com/sensepost/objection",
+      "official_commands": [
+        "objection --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "objection"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-routersploit",
+      "name": "RouterSploit",
+      "category": "IoT Audit Tools",
+      "description": "Exploitation Framework for Embedded Devices.",
+      "website": "https://github.com/threat9/routersploit",
+      "official_commands": [
+        "routersploit"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "rsf"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "authorized_external_tool",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "iot-audit-tools-wireshark",
+      "name": "WireShark",
+      "category": "IoT Audit Tools",
+      "description": "Wireshark is a network traffic analyzer.",
+      "website": "https://gitlab.com/wireshark/wireshark",
+      "official_commands": [
+        "wireshark"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/iot-audit-tools",
+      "executables": [
+        "wireshark"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "gui_or_service",
+      "integration": "guided",
+      "mcp_integration": "ziion_inventory / ziion_tool_info / ziion_doctor",
+      "integration_note": "Catalog, detection, and official usage are integrated. Run it manually only within your authorization and scope; FurryMCP does not expose an arbitrary shell or unrestricted remote-scanning wrapper."
+    },
+    {
+      "id": "general-tools-7-zip",
+      "name": "7-Zip",
+      "category": "General Tools",
+      "description": "Compress and decompress files using a variety of algorithms.",
+      "website": "https://www.7-zip.org/",
+      "official_commands": [
+        "7z -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "7z"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-chromium",
+      "name": "Chromium",
+      "category": "General Tools",
+      "description": "Chromium is an open-source browser project that aims to build a safer, faster, and more stable way for all users to experience the web.",
+      "website": "https://github.com/chromium/chromium",
+      "official_commands": [
+        "chromium -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "chromium"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-conda",
+      "name": "Conda",
+      "category": "General Tools",
+      "description": "A system-level, binary package and environment manager running on all major operating systems and platforms.",
+      "website": "https://github.com/conda/conda",
+      "official_commands": [
+        "conda -h"
+      ],
+      "platforms": [
+        "amd64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "conda"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-curl",
+      "name": "cURL",
+      "category": "General Tools",
+      "description": "A command line tool and library for transferring data with URL syntax, supporting DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, POP3, POP3S, RTMP, RTMPS, RTSP, SCP, SFTP, SMB, SMBS, SMTP, SMTPS, TELNET and TFTP. libcurl offers a myriad of powerful features",
+      "website": "https://github.com/curl/curl",
+      "official_commands": [
+        "curl -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "curl"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-docker",
+      "name": "Docker",
+      "category": "General Tools",
+      "description": "Docker helps developers bring their ideas to life by conquering the complexity of app development.",
+      "website": "https://github.com/docker/cli",
+      "official_commands": [
+        "docker -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "docker"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-docker-compose",
+      "name": "Docker Compose",
+      "category": "General Tools",
+      "description": "Define and run multi-container applications with Docker.",
+      "website": "https://github.com/docker/compose",
+      "official_commands": [
+        "docker-compose -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "docker-compose"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-firefox",
+      "name": "Firefox",
+      "category": "General Tools",
+      "description": "Free and open-source web browser developed by the Mozilla Foundation and its subsidiary, the Mozilla Corporation. It uses the Gecko rendering engine to display web pages, which implements current and anticipated web standards.",
+      "website": "https://www.mozilla.org/firefox/",
+      "official_commands": [
+        "firefox -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "firefox"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-nano",
+      "name": "Nano",
+      "category": "General Tools",
+      "description": "GNU nano is a text editor for Unix-like computing systems or operating environments using a command line interface.",
+      "website": "https://www.nano-editor.org/",
+      "official_commands": [
+        "nano -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "nano"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-neovim",
+      "name": "neoVIM",
+      "category": "General Tools",
+      "description": "Neovim is a fork of Vim aiming to improve the codebase, allowing for easier implementation of APIs, improved user experience and plugin implementation.",
+      "website": "https://github.com/neovim/neovim",
+      "official_commands": [
+        "nvim -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "nvim"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-node-js",
+      "name": "Node.js",
+      "category": "General Tools",
+      "description": "Node.js is an open-source, cross-platform, JavaScript runtime environment.",
+      "website": "https://github.com/nodejs/node",
+      "official_commands": [
+        "node -h"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "node"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-pyenv",
+      "name": "Pyenv",
+      "category": "General Tools",
+      "description": "Simple Python version management.",
+      "website": "https://github.com/pyenv/pyenv",
+      "official_commands": [
+        "pyenv --help"
+      ],
+      "platforms": [
+        "arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "pyenv"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-python-3",
+      "name": "Python 3",
+      "category": "General Tools",
+      "description": "Python is a high-level, interpreted, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation.",
+      "website": "https://www.python.org",
+      "official_commands": [
+        "python3 --help"
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "python3"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "general-tools-vscodium",
+      "name": "VSCodium",
+      "category": "General Tools",
+      "description": "Binary releases of VS Code without MS branding/telemetry/licensing",
+      "website": "https://github.com/VSCodium/vscodium",
+      "official_commands": [
+        "codium ."
+      ],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/general-tools",
+      "executables": [
+        "codium"
+      ],
+      "detection": "path_all",
+      "detection_note": "PATH presence only; it does not prove the tool is configured or the current version works.",
+      "kind": "workstation_component",
+      "integration": "environment",
+      "mcp_integration": "ziion_doctor",
+      "integration_note": "This is a runtime, browser, editor, or workstation component. FurryMCP detects its command where possible but does not wrap general-purpose execution."
+    },
+    {
+      "id": "vscodium-extensions-anchor",
+      "name": "Anchor",
+      "category": "VSCodium Extensions",
+      "description": "VSCode extension for ~~chewing glass on solana~~ Anchor (Solana's Sealevel runtime Framework).",
+      "website": "https://github.com/heyAyushh/vscode-solana",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-bookmarks",
+      "name": "Bookmarks",
+      "category": "VSCodium Extensions",
+      "description": "It helps you to navigate in your code, moving between important positions easily and quickly.",
+      "website": "https://github.com/alefragnani/vscode-bookmarks",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-code-snippet-for-report",
+      "name": "Code Snippet for Report",
+      "category": "VSCodium Extensions",
+      "description": "Extension that will generate LateX-ready code snippet.",
+      "website": "https://github.com/meltedblocks/code-snippet-for-report",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-codelldb",
+      "name": "CodeLLDB",
+      "category": "VSCodium Extensions",
+      "description": "A native debugger extension for VSCode based on LLDB.",
+      "website": "https://github.com/vadimcn/vscode-lldb",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-crates",
+      "name": "Crates",
+      "category": "VSCodium Extensions",
+      "description": "This is an extension which aims to help people manage their dependencies for rust (crates.io & TOML).",
+      "website": "https://github.com/serayuzgur/crates",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-dracula-for-rust-theme",
+      "name": "Dracula for Rust Theme",
+      "category": "VSCodium Extensions",
+      "description": "Provides a dracula theme tailored towards the rust programming language.",
+      "website": "https://vscodethemes.com/e/dlahmad.dracula-for-rust-theme/dracula-for-rust-theme",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-ethover",
+      "name": "ETHover",
+      "category": "VSCodium Extensions",
+      "description": "Ethereum Account Address Hover Info and Actions.",
+      "website": "https://github.com/ConsenSys/vscode-ethover",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-even-better-toml",
+      "name": "Even Better TOML",
+      "category": "VSCodium Extensions",
+      "description": "A TOML toolkit written in Rust.",
+      "website": "https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-flowistry",
+      "name": "Flowistry",
+      "category": "VSCodium Extensions",
+      "description": "Flowistry is an IDE plugin for Rust that helps you focus on relevant code.",
+      "website": "https://github.com/willcrichton/flowistry",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-gitlens",
+      "name": "GitLens",
+      "category": "VSCodium Extensions",
+      "description": "GitLens simply helps you **better understand code**. Quickly glimpse into whom, why, and when a line or code block was changed.",
+      "website": "https://github.com/gitkraken/vscode-gitlens",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-go",
+      "name": "Go",
+      "category": "VSCodium Extensions",
+      "description": "The VS Code Go extension provides rich language support for the Go programming language.",
+      "website": "https://github.com/golang/vscode-go",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-graphviz-interactive-preview",
+      "name": "Graphviz Interactive Preview",
+      "category": "VSCodium Extensions",
+      "description": "Interactive Graphviz Dot Preview for Visual Studio Code.",
+      "website": "https://github.com/tintinweb/vscode-interactive-graphviz",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-inline-bookmarks",
+      "name": "Inline Bookmarks",
+      "category": "VSCodium Extensions",
+      "description": "Customizable inline Bookmarks for Visual Studio Code.",
+      "website": "https://github.com/tintinweb/vscode-inline-bookmarks",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-partial-diff",
+      "name": "Partial Diff",
+      "category": "VSCodium Extensions",
+      "description": "Compare (diff) text selections within a file, across files, or to the clipboard.",
+      "website": "https://github.com/ryu1kn/vscode-partial-diff",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-plantuml",
+      "name": "PlantUML",
+      "category": "VSCodium Extensions",
+      "description": "Rich PlantUML support for Visual Studio Code.",
+      "website": "https://github.com/qjebbs/vscode-plantuml",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-rust-analyzer",
+      "name": "Rust-Analyzer",
+      "category": "VSCodium Extensions",
+      "description": "Rust-analyzer is a modular compiler frontend for the Rust language.",
+      "website": "https://github.com/rust-lang/rust-analyzer",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-solidity",
+      "name": "Solidity",
+      "category": "VSCodium Extensions",
+      "description": "Visual Studio Code language support extension for Solidity smart contracts in Ethereum.",
+      "website": "https://github.com/juanfranblanco/vscode-solidity",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-solidity-contract-flattener",
+      "name": "Solidity Contract Flattener",
+      "category": "VSCodium Extensions",
+      "description": "Flatten Solidity Contracts using truffle-flattener.",
+      "website": "https://github.com/tintinweb/vscode-solidity-flattener",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-solidity-language-and-themes",
+      "name": "Solidity Language & Themes",
+      "category": "VSCodium Extensions",
+      "description": "Solidity Language Support, Syntax Highlighting, and Themes for VSCode - This is the standalone passive language support originally found in the Solidity Visual Developer extension.",
+      "website": "https://github.com/tintinweb/vscode-solidity-language",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-solidity-visual-developer",
+      "name": "Solidity Visual Developer",
+      "category": "VSCodium Extensions",
+      "description": "Blockly editor and code generator for Solana Rust BPF programs.",
+      "website": "https://github.com/ConsenSys/vscode-solidity-auditor",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    },
+    {
+      "id": "vscodium-extensions-vyper",
+      "name": "Vyper",
+      "category": "VSCodium Extensions",
+      "description": "Ethereum Vyper language support for Visual Studio Code.",
+      "website": "https://github.com/tintinweb/vscode-vyper",
+      "official_commands": [],
+      "platforms": [
+        "amd64, arm64"
+      ],
+      "notes": [],
+      "source_page": "https://docs.ziion.org/discover-the-tools/vscodium-extensions",
+      "executables": [],
+      "detection": "manual",
+      "detection_note": "Use the official command or application UI. No reliable PATH-only probe is assumed.",
+      "kind": "ide_extension",
+      "integration": "ide_extension",
+      "mcp_integration": "ziion_inventory / ziion_tool_info",
+      "integration_note": "Use this extension inside VSCodium. MCP cannot operate the extension UI; run codium --list-extensions to inspect installed extensions."
+    }
+  ]
+}

@@ -829,6 +829,7 @@ Before publishing, remove private target code, credentials, RPC keys, private re
 | [`examples/README.md`](examples/README.md) | Information about the insecure practice fixtures |
 | [`SECURITY.md`](SECURITY.md) | Security policy and operating limits |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
+| [`GITHUB_UPLOAD.md`](GITHUB_UPLOAD.md) | Upload this source snapshot to a new GitHub repository |
 
 ## Security notes
 
