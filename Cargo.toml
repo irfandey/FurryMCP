@@ -1,9 +1,9 @@
 [package]
 name = "furry-mcp"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.89"
-description = "A multichain Rust MCP server for provable Web3 security audits and bug bounties"
+description = "A multichain Rust MCP server with verified ZIION integration for provable Web3 security audits"
 license = "MIT"
 repository = "https://github.com/YOUR_USERNAME/FurryMCP"
 keywords = ["mcp", "web3", "solana", "security", "audit"]

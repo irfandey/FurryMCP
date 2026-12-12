@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format is based on Keep a Changelog and the project follows Semantic Versioning.
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- Verified ZIION 23.2 documentation snapshot with **143 entries across 14 categories**, embedded in the server and stored in `references/ziion-inventory.json`.
+- Four MCP tools: `ziion_inventory`, `ziion_tool_info`, `ziion_doctor`, and `ziion_run`, bringing the server to **31 tools**.
+- Explicit integration status for every ZIION entry: 4 native, 18 safe-CLI, 87 guided, 13 environment, and 21 IDE-extension entries.
+- Bounded local adapters for Manticore, Solgraph, Echidna, selected Cargo checks, and seven Go analysis tools; no arbitrary flags, shell commands, URLs, or remote targets.
+- Unique confined artifact directories for Manticore and Echidna and explicit project-code acknowledgement for Clippy.
+- One-command Linux/ZIION/macOS installer with optional dependency setup, user-local binary installation, tests, generic MCP JSON, and backup-preserving OpenCode configuration.
+- ZIION integration guide, updated beginner README, tool reference, installer validation, and expanded live MCP stdio coverage.
+
+### Changed
+
+- Package and MCP server version updated to 0.2.0.
+- `workspace_status` now includes ZIION catalog metadata and discovery next steps.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

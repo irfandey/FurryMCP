@@ -19,6 +19,8 @@ cargo test --locked --all-targets
 cargo build --locked --release
 node --check scripts/recon.js
 node scripts/recon.js examples > /tmp/furrymcp-recon.md
+bash -n install.sh
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 Update `Cargo.lock` for intentional dependency changes and explain the update. Keep README, `docs/TOOLS.md`, schemas, tool count, and integration tests synchronized.
@@ -34,6 +36,7 @@ Update `Cargo.lock` for intentional dependency changes and explain the update. K
 - Distinguish review signals, confirmed candidates, executed proofs, unexecuted scaffolds, and failed tests in names/descriptions/output.
 - Add regression tests for bug fixes and new detectors, including comments/strings and malicious configuration cases where relevant.
 - Keep third-party execution optional and report missing executables as coverage gaps, not clean scans.
+- For ZIION changes, preserve an explicit status for every official entry, keep the JSON and docs counts synchronized, and never relabel a GUI/service/external tool as safely executable without a typed adapter and tests.
 - Do not silently replace the official OWASP Smart Contract Top 10 2026 mapping with an older edition.
 
 ## Adding a built-in detector

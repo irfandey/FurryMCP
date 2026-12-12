@@ -1,19 +1,16 @@
 <div align="center">
   <h1>🦊 FurryMCP</h1>
-
-  <img width="50%" height="50%" alt="FurryMCP Lavender Wolf Mascot Logo" src="https://github.com/user-attachments/assets/f839743a-fb52-4b4b-8510-98aa76038323" />
-
-  
   <p><strong>A friendly Rust MCP server for Web3 security reviews.</strong></p>
   <p>Find possible bugs. Check them carefully. Prove them locally.</p>
   <pre>
    /\_/\
-  ( o.o )  27 tools · 6 audit steps · local PoCs
+  ( o.o )  31 tools · 143 ZIION entries · local PoCs
    > ^ <
   </pre>
   <p>
     <a href="https://www.rust-lang.org/"><img alt="Rust 1.89+" src="https://img.shields.io/badge/Rust-1.89%2B-dea584?logo=rust&logoColor=white"></a>
-    <a href="docs/TOOLS.md"><img alt="27 MCP tools" src="https://img.shields.io/badge/MCP-27_tools-ff8fab"></a>
+    <a href="docs/TOOLS.md"><img alt="31 MCP tools" src="https://img.shields.io/badge/MCP-31_tools-ff8fab"></a>
+    <a href="docs/ZIION.md"><img alt="143 ZIION entries" src="https://img.shields.io/badge/ZIION-143_entries-fcacff"></a>
     <a href="references/owasp-sc-top10.md"><img alt="OWASP 2026" src="https://img.shields.io/badge/OWASP-SC_Top_10_2026-9bf6ff"></a>
     <a href="#example-4-create-a-local-poc"><img alt="Local PoCs" src="https://img.shields.io/badge/PoCs-local_only-a0c4ff"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-bdb2ff"></a>
@@ -28,11 +25,12 @@
 
 ## What is FurryMCP?
 
-FurryMCP helps an AI assistant review smart-contract code. It gives the assistant **27 tools** for tasks such as:
+FurryMCP helps an AI assistant review smart-contract code. It gives the assistant **31 tools** for tasks such as:
 
 - Listing source files and entry points.
 - Finding risky code patterns.
 - Running Slither, Aderyn, and Mythril when they are installed.
+- Finding and safely using tools from ZIION's 143-entry catalog.
 - Checking common bug types with manual-review guides.
 - Creating and running local proof-of-concept tests.
 - Writing private audit reports.
@@ -79,7 +77,61 @@ For a small question, you do not need all six steps. Ask your question directly 
 
 ## Installation
 
-### 1. Install the required tools
+### Easiest way: Linux, ZIION, or macOS
+
+First download FurryMCP and enter its folder:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/FurryMCP.git
+cd FurryMCP
+```
+
+Replace `YOUR_USERNAME` with the real GitHub owner. If you downloaded the ZIP, unzip it and enter the `FurryMCP` folder instead.
+
+Now run one command. Replace the example folder with the full path to your authorized audit:
+
+```bash
+bash install.sh --root /full/path/to/your-audit
+```
+
+This command:
+
+1. Builds FurryMCP.
+2. Runs its tests.
+3. Installs `furry-mcp` in `~/.local/bin`.
+4. Adds FurryMCP to OpenCode.
+5. Keeps a backup if OpenCode already has a configuration file.
+
+Restart OpenCode when it finishes. Then ask:
+
+```text
+Call workspace_status, then ziion_doctor. Do not scan anything yet.
+```
+
+If Rust or basic build tools are missing, use:
+
+```bash
+bash install.sh --root /full/path/to/your-audit --install-deps
+```
+
+The installer may ask for your system password to install prerequisites. It never asks for a wallet key or mnemonic.
+
+Other choices:
+
+```bash
+# Print generic MCP JSON instead of changing OpenCode.
+bash install.sh --root /full/path/to/your-audit --client generic
+
+# Install only; do not change any client configuration.
+bash install.sh --root /full/path/to/your-audit --client none
+
+# Allow two audit folders.
+bash install.sh --root /full/path/to/project --root /full/path/to/audit-notes
+```
+
+**If the easy installer works, skip the manual build steps below.** The installer does not install the ZIION operating system or all of its tools. On ZIION, it detects the tools already bundled with the VM. See [`docs/ZIION.md`](docs/ZIION.md) for details.
+
+### 1. Install the required tools manually
 
 | Tool | Needed? | Purpose |
 |---|---:|---|
@@ -129,7 +181,7 @@ node --version
 Clone the repository. Replace `YOUR_USERNAME` with the real GitHub owner:
 
 ```bash
-git clone https://github.com/irfandey/FurryMCP.git
+git clone https://github.com/YOUR_USERNAME/FurryMCP.git
 cd FurryMCP
 ```
 
@@ -328,7 +380,7 @@ In Inspector:
 1. Open the shown local URL.
 2. Connect to the server.
 3. Open **Tools**.
-4. Check that **27 tools** are listed.
+4. Check that **31 tools** are listed.
 5. Call `workspace_status` with `{}`.
 
 If you start `furry-mcp` directly in a terminal, it will wait without showing a prompt. That is normal. It is waiting for an MCP client, not ordinary text.
@@ -594,6 +646,41 @@ Never call a scaffold or failed test a passing PoC.
 
 If you do not have permission to test a live target, ask only for a source review and a private disclosure report.
 
+### Example 7: Use ZIION tools
+
+FurryMCP includes all **143 entries** from the official ZIION tool documentation. Some tools run safely inside FurryMCP. Others are GUI programs, services, editor extensions, or tools that you should run yourself.
+
+See the full list:
+
+```json
+{
+  "limit": 200
+}
+```
+
+Call `ziion_inventory` with this object. Then call `ziion_doctor` with `{}` to see which commands your MCP app can find.
+
+Get one tool's details:
+
+```json
+{
+  "tool": "go-tools-gosec"
+}
+```
+
+Call `ziion_tool_info` with that object. It explains what the tool does and how FurryMCP integrates it.
+
+For a local Go project, you can run GoSec with `ziion_run`:
+
+```json
+{
+  "tool": "go-tools-gosec",
+  "path": "."
+}
+```
+
+FurryMCP does not allow arbitrary shell commands or unrestricted remote scans. Read [`docs/ZIION.md`](docs/ZIION.md) for the 18 safe local runners and the guided tools.
+
 ### Simple prompts you can copy
 
 | Goal | Prompt |
@@ -604,6 +691,8 @@ If you do not have permission to test a live target, ask only for a source revie
 | Review Solana accounts | `Use the missing-signer and pda playbooks on this Anchor program.` |
 | Check OWASP coverage | `Use owasp_coverage and show which categories still need evidence.` |
 | Check tool setup | `Call workspace_status and list missing external tools.` |
+| Check ZIION | `Call ziion_doctor and show which ZIION tools are available.` |
+| List safe ZIION runners | `Call ziion_inventory with integration set to safe_cli.` |
 
 ## Optional tools
 
@@ -618,6 +707,7 @@ The core server works without these tools. Install only what your project needs.
 | Anchor + Solana CLI | Anchor localnet tests | [`references/solana.md`](references/solana.md) |
 | Sui CLI | Sui Move tests | [`references/move.md`](references/move.md) |
 | Aptos CLI | Aptos Move tests | [`references/move.md`](references/move.md) |
+| ZIION tools | 143-entry catalog, detection, and safe local adapters | [`docs/ZIION.md`](docs/ZIION.md) |
 
 Aderyn is supported only if you already have its historical binary. It was retired upstream in November 2026, so a new installation is not recommended.
 
@@ -697,6 +787,8 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo build --release --locked
 node --check scripts/recon.js
+bash -n install.sh
+python3 -m py_compile scripts/configure_client.py
 ```
 
 Then create a Git repository:
@@ -720,7 +812,9 @@ Before publishing, remove private target code, credentials, RPC keys, private re
 
 | Guide | What it contains |
 |---|---|
-| [`docs/TOOLS.md`](docs/TOOLS.md) | All 27 tools, arguments, outputs, and JSON examples |
+| [`docs/TOOLS.md`](docs/TOOLS.md) | All 31 tools, arguments, outputs, and JSON examples |
+| [`docs/ZIION.md`](docs/ZIION.md) | ZIION setup, all category counts, 18 safe runners, and guided-tool rules |
+| [`references/ziion-inventory.json`](references/ziion-inventory.json) | The complete 143-entry ZIION integration catalog |
 | [`docs/BUG_BOUNTY_WORKFLOW.md`](docs/BUG_BOUNTY_WORKFLOW.md) | The full six-step audit process |
 | [`references/tooling.md`](references/tooling.md) | Detailed installation and recovery commands |
 | [`references/evm-solidity.md`](references/evm-solidity.md) | Solidity and EVM review notes |

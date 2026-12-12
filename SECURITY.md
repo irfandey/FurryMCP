@@ -14,6 +14,10 @@ Include the affected commit, operating system, MCP client, configuration with se
 - Allowed-root confinement limits FurryMCP's own file access; it is **not** a complete sandbox for executables and test code launched by external tools.
 - Keep the server on stdio unless you separately design authentication, authorization, network-egress controls, and tenant isolation. Stdout is reserved for MCP messages; logs go to stderr.
 - Do not add signing, transaction broadcast, public-testnet exploit execution, or arbitrary shell-command tools.
+- Keep ZIION adapters allowlisted and path-confined. Do not turn `ziion_run` into a generic flag/URL runner or add unrestricted cloud, web, IoT, proxy, or network scanning through MCP.
+- Treat `ziion_doctor` PATH results as hints only. Do not execute every discovered binary or expose credential stores, cloud configuration, browser profiles, or wallet files.
+- `execute_project_code=true` is an acknowledgement, not a sandbox. Use it only after reviewing the project and inside disposable isolation.
+- A local source path does not make a third-party analyzer offline. Dependency/advisory/package-loading tools may use network services; apply egress controls and review their behavior.
 - Follow every target program's scope and disclosure policy. This security process is for vulnerabilities in FurryMCP itself, not reports against audited protocols.
 - The `examples/` programs are deliberately vulnerable and must never be deployed.
 
