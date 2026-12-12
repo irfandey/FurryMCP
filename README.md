@@ -181,10 +181,10 @@ node --version
 
 ### 2. Download FurryMCP
 
-Clone the repository. Replace `YOUR_USERNAME` with the real GitHub owner:
+Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/FurryMCP.git
+git clone https://github.com/irfandey/FurryMCP.git
 cd FurryMCP
 ```
 
