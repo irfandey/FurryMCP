@@ -1,5 +1,8 @@
 <div align="center">
   <h1>🦊 FurryMCP</h1>
+
+  <img width="50%" height="50%" alt="FurryMCP Lavender Wolf Mascot Logo" src="https://github.com/user-attachments/assets/e470004b-050e-47c7-88d7-adc077e7b543" />
+  
   <p><strong>A friendly Rust MCP server for Web3 security reviews.</strong></p>
   <p>Find possible bugs. Check them carefully. Prove them locally.</p>
   <pre>
@@ -170,10 +173,10 @@ node --version
 
 #### 2. Download FurryMCP
 
-Clone the repository. Replace `YOUR_USERNAME` with the real GitHub owner:
+Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/FurryMCP.git
+git clone https://github.com/irfandey/FurryMCP.git
 cd FurryMCP
 ```
 
