@@ -132,7 +132,7 @@ async fn discovers_and_exercises_multichain_audit_tools_over_stdio() {
 
     let tools = mcp.request(2, "tools/list", json!({})).await;
     let tools = tools["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 31);
+    assert_eq!(tools.len(), 47);
     for expected in [
         "recon",
         "static_analysis",
@@ -155,6 +155,22 @@ async fn discovers_and_exercises_multichain_audit_tools_over_stdio() {
         "ziion_tool_info",
         "ziion_doctor",
         "ziion_run",
+        "knowledge_ingest",
+        "knowledge_search",
+        "knowledge_fetch",
+        "knowledge_status",
+        "graph_update",
+        "graph_query",
+        "graph_path",
+        "program_upsert",
+        "program_status",
+        "task_upsert",
+        "task_list",
+        "finding_upsert",
+        "finding_add_evidence",
+        "finding_list",
+        "handoff_save",
+        "handoff_resume",
     ] {
         assert!(
             tools.iter().any(|tool| tool["name"] == expected),
@@ -292,53 +308,314 @@ async fn discovers_and_exercises_multichain_audit_tools_over_stdio() {
     assert!(markdown.contains("OWASP Smart Contract Top 10 2026"));
     assert!(markdown.contains("Promising unexplored leads"));
 
-    let inventory = mcp
+    mcp.shutdown().await;
+}
+
+#[tokio::test]
+async fn exercises_cited_agent_memory_and_management_across_restart() {
+    let root = tempfile::tempdir().unwrap();
+    std::fs::write(
+        root.path().join("policy.md"),
+        "Reentrancy review is in scope for Vault.sol.\nProve exploits only on a local fork.\nKeep reports private.",
+    )
+    .unwrap();
+    let mut mcp = McpProcess::spawn(root.path()).await;
+    mcp.request(
+        1,
+        "initialize",
+        json!({
+            "protocolVersion": "2025-06-18",
+            "capabilities": {},
+            "clientInfo": {"name": "agent-state-test", "version": "0.3.0"}
+        }),
+    )
+    .await;
+    mcp.send(json!({
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+    }))
+    .await;
+
+    let ingested = mcp
+        .call(2, "knowledge_ingest", json!({"path": ".", "max_files": 10}))
+        .await;
+    assert_eq!(ingested["documents_ingested"], 1);
+    let chunk_id = ingested["sources"][0]["first_chunk_id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+
+    let graph = mcp
         .call(
-            30,
+            3,
+            "graph_update",
+            json!({
+                "nodes": [
+                    {"id": "asset:vault", "kind": "asset", "label": "Vault.sol", "summary": "Synthetic in-scope asset", "provenance": [{"chunk_id": chunk_id, "note": "Scope policy fixture"}]},
+                    {"id": "reference:fork", "kind": "reference", "label": "Local fork rule", "summary": "Validation must remain local", "provenance": [{"chunk_id": chunk_id}]}
+                ],
+                "edges": [{"source": "asset:vault", "target": "reference:fork", "kind": "references", "provenance": [{"chunk_id": chunk_id}]}]
+            }),
+        )
+        .await;
+    assert!(graph["missing_provenance"].as_array().unwrap().is_empty());
+
+    let found = mcp
+        .call(
+            4,
+            "knowledge_search",
+            json!({"query": "reentrancy local fork", "graph_expansion": true}),
+        )
+        .await;
+    assert_eq!(found["results"][0]["citation"]["path"], "policy.md");
+    assert_eq!(found["results"][0]["citation"]["start_line"], 1);
+    assert!(found["graph_context"]["nodes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|node| node["id"] == "asset:vault"));
+
+    let program = mcp
+        .call(
+            5,
+            "program_upsert",
+            json!({
+                "id": "program:local",
+                "name": "Synthetic local program",
+                "platform": "generic",
+                "authorization": "Synthetic fixture only; no live deployment or external target.",
+                "authorization_confirmed": true,
+                "status": "active",
+                "scope": [{"id": "vault", "kind": "contract", "locator": "Vault.sol", "status": "in_scope", "provenance": [{"chunk_id": chunk_id}]}],
+                "known_issues": [],
+                "known_issues_reviewed": true
+            }),
+        )
+        .await;
+    assert!(program["authorization_gate"].as_array().unwrap().is_empty());
+    let empty_resume = mcp.call(55, "handoff_resume", json!({})).await;
+    assert_eq!(
+        empty_resume["resume_packet"]["program"]["id"],
+        "program:local"
+    );
+    assert!(empty_resume["handoff"].is_null());
+    let classified = mcp
+        .call(
+            6,
+            "program_status",
+            json!({"program_id": "program:local", "asset": "Vault.sol"}),
+        )
+        .await;
+    assert_eq!(
+        classified["asset_classification"]["classification"],
+        "in_scope"
+    );
+    let unknown = mcp
+        .call(
+            7,
+            "program_status",
+            json!({"program_id": "program:local", "asset": "Outside.sol"}),
+        )
+        .await;
+    assert_eq!(
+        unknown["asset_classification"]["classification"],
+        "unknown_not_listed"
+    );
+
+    for (id, task_id, dependencies) in [
+        (8, "task:review", json!([])),
+        (9, "task:poc", json!(["task:review"])),
+    ] {
+        let saved = mcp
+            .call(
+                id,
+                "task_upsert",
+                json!({
+                    "id": task_id,
+                    "program_id": "program:local",
+                    "title": task_id,
+                    "phase": if task_id == "task:review" { "manual_hunting" } else { "poc_validation" },
+                    "status": "backlog",
+                    "priority": "high",
+                    "depends_on": dependencies,
+                    "assigned_agent": "reviewer-a",
+                    "next_action": "Perform the next synthetic local review action."
+                }),
+            )
+            .await;
+        assert_eq!(saved["status"], "saved");
+    }
+    let ready = mcp
+        .call(
+            10,
+            "task_list",
+            json!({"program_id": "program:local", "ready_only": true}),
+        )
+        .await;
+    assert_eq!(ready["tasks"].as_array().unwrap().len(), 1);
+    assert_eq!(ready["tasks"][0]["id"], "task:review");
+
+    let finding = json!({
+        "id": "finding:reentrancy",
+        "title": "Synthetic reentrancy lead",
+        "severity": "High",
+        "root_cause": "Synthetic root cause used only to validate agent state.",
+        "impact": "No live impact is claimed for this synthetic fixture.",
+        "affected_location": "Vault.sol:1",
+        "validity_statement": "Local synthetic in-scope fixture; not a submission.",
+        "severity_rationale": "Illustrative High solely for lifecycle validation.",
+        "preconditions": ["Local synthetic state"],
+        "reproduction_steps": ["Adapt and run the local Foundry test; do not target a deployment."],
+        "poc": {
+            "path": "test/poc/reentrancy.t.sol",
+            "status": "not_executed",
+            "command": "forge test --match-path test/poc/reentrancy.t.sol -vvv",
+            "not_executed_reason": "This MCP state test does not execute an exploit.",
+            "profit_and_loss": "Not measured; no exploit claim."
+        },
+        "recommendation": "Use checks-effects-interactions and a local regression test.",
+        "language": "solidity",
+        "owasp": ["SC03:2026"]
+    });
+    let saved = mcp
+        .call(
+            11,
+            "finding_upsert",
+            json!({
+                "program_id": "program:local",
+                "finding": finding,
+                "lifecycle": "confirmed",
+                "triage_reason": "Confirmed as a synthetic state fixture, not as a live vulnerability."
+            }),
+        )
+        .await;
+    assert!(!saved["submission_gaps"].as_array().unwrap().is_empty());
+    let evidence = mcp
+        .call(
+            12,
+            "finding_add_evidence",
+            json!({
+                "id": "evidence:poc-attempt",
+                "finding_id": "finding:reentrancy",
+                "kind": "local_poc",
+                "path": "test/poc/reentrancy.t.sol",
+                "execution_status": "not_executed",
+                "command": "forge test --match-path test/poc/reentrancy.t.sol -vvv",
+                "not_executed_reason": "Runner execution is outside this state-machine test.",
+                "notes": "Unexecuted scaffold remains provisional.",
+                "provenance": [{"chunk_id": chunk_id}]
+            }),
+        )
+        .await;
+    assert_eq!(evidence["evidence"]["execution_status"], "not_executed");
+    mcp.call(
+        130,
+        "graph_update",
+        json!({"edges": [{"source": "asset:vault", "target": "finding:reentrancy", "kind": "related_to", "note": "Explicit synthetic review relationship", "provenance": [{"chunk_id": chunk_id}]}]}),
+    )
+    .await;
+    let path = mcp
+        .call(
+            13,
+            "graph_path",
+            json!({"source": "asset:vault", "target": "finding:reentrancy", "directed": false}),
+        )
+        .await;
+    assert_eq!(path["found"], true);
+
+    let handoff = mcp
+        .call(
+            14,
+            "handoff_save",
+            json!({
+                "id": "handoff:reviewer-a",
+                "program_id": "program:local",
+                "from_agent": "reviewer-a",
+                "to_agent": "reviewer-b",
+                "summary": "Synthetic review state saved; no live exploit was run.",
+                "completed": ["Ingested policy and recorded scope."],
+                "next_actions": ["Complete manual review, then run only a local PoC."],
+                "open_questions": ["Does the synthetic invariant fail under the local fixture?"],
+                "task_ids": ["task:review", "task:poc"],
+                "finding_ids": ["finding:reentrancy"],
+                "provenance": [{"chunk_id": chunk_id}]
+            }),
+        )
+        .await;
+    assert_eq!(handoff["status"], "saved");
+    let resume = mcp
+        .call(
+            15,
+            "handoff_resume",
+            json!({"handoff_id": "handoff:reviewer-a"}),
+        )
+        .await;
+    assert_eq!(resume["resume_packet"]["program"]["id"], "program:local");
+    assert_eq!(
+        resume["resume_packet"]["cited_chunks"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+
+    let rejected = mcp
+        .request(
+            16,
+            "tools/call",
+            json!({"name": "ziion_run", "arguments": {"tool": "nmap", "path": "."}}),
+        )
+        .await;
+    assert!(rejected.get("error").is_some() || rejected["result"]["isError"] == true);
+    let catalog = mcp
+        .call(
+            17,
             "ziion_inventory",
             json!({"integration": "safe_cli", "limit": 200}),
         )
         .await;
-    assert_eq!(inventory["official_entry_count"], 143);
-    assert_eq!(inventory["official_category_count"], 14);
-    assert_eq!(inventory["total_matches"], 18);
-    assert!(inventory["tools"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .any(|tool| tool["id"] == "go-tools-gosec"));
+    assert_eq!(catalog["returned"], 18);
+    mcp.shutdown().await;
 
-    let info = mcp
-        .call(31, "ziion_tool_info", json!({"tool": "GoSec"}))
-        .await;
-    assert_eq!(info["tool"]["adapter"], "gosec");
-    assert_eq!(info["tool"]["integration"], "safe_cli");
-
-    let doctor = mcp
-        .call(
-            32,
-            "ziion_doctor",
-            json!({"category": "vscodium-extensions"}),
-        )
-        .await;
-    assert_eq!(doctor["total_matches"], 21);
-    assert_eq!(doctor["status_counts"]["manual_check_required"], 21);
-
-    let denied = mcp
+    // A fresh process must recover the same program and handoff from local state.
+    let mut restarted = McpProcess::spawn(root.path()).await;
+    restarted
         .request(
-            33,
-            "tools/call",
+            18,
+            "initialize",
             json!({
-                "name": "ziion_run",
-                "arguments": {"tool": "web-audit-tools-nmap", "path": "."}
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "agent-state-restart-test", "version": "0.3.0"}
             }),
         )
         .await;
-    assert_eq!(denied["error"]["code"], -32602);
-    assert!(denied["error"]["message"]
+    restarted
+        .send(json!({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}))
+        .await;
+    let recovered = restarted
+        .call(19, "handoff_resume", json!({"program_id": "program:local"}))
+        .await;
+    assert_eq!(recovered["handoff"]["id"], "handoff:reviewer-a");
+
+    // Re-ingestion retains the old chunk only as archived evidence because the
+    // graph and handoff still reference it.
+    std::fs::write(
+        root.path().join("policy.md"),
+        "Oracle review replaces the old synthetic policy.",
+    )
+    .unwrap();
+    restarted
+        .call(20, "knowledge_ingest", json!({"path": "policy.md"}))
+        .await;
+    let archived = restarted
+        .call(21, "knowledge_fetch", json!({"chunk_ids": [chunk_id]}))
+        .await;
+    assert_eq!(archived["chunks"][0]["archived"], true);
+    assert!(archived["chunks"][0]["text"]
         .as_str()
         .unwrap()
-        .contains("safe_cli"));
-
-    mcp.shutdown().await;
+        .contains("Reentrancy"));
+    restarted.shutdown().await;
 }

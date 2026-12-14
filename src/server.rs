@@ -13,10 +13,11 @@ use crate::{
     analysis, analyzer,
     config::AppConfig,
     evm::{self, RpcClient},
-    playbooks, poc, process, recon,
+    graph, knowledge, management, playbooks, poc, process, recon,
     report::{self, AuditReportInput, BugBountyReportInput, SeverityAssessmentInput},
+    state::StateStore,
     workspace::Workspace,
-    ziion::{self, ZiionRunRequest},
+    ziion,
 };
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -135,30 +136,19 @@ pub struct SelectorRequest {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct ZiionInventoryRequest {
-    /// Optional case-insensitive text in a tool ID, name, description, or official command.
+    /// Case-insensitive ID, name, category, or description filter.
     pub query: Option<String>,
-    /// Optional category ID or exact name, such as go-tools or Go Tools.
     pub category: Option<String>,
-    /// Optional native, safe_cli, guided, environment, or ide_extension filter.
+    /// native, safe_cli, guided, environment, or ide_extension.
     pub integration: Option<String>,
-    /// Maximum entries to return (1-200). Defaults to all 143.
+    /// Maximum entries (1-200). Defaults to 50.
     pub limit: Option<usize>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
-pub struct ZiionToolInfoRequest {
-    /// Tool ID or exact name from ziion_inventory, such as go-tools-gosec or GoSec.
+pub struct ZiionToolRequest {
+    /// ZIION tool ID or exact name.
     pub tool: String,
-}
-
-#[derive(Debug, Deserialize, JsonSchema)]
-pub struct ZiionDoctorRequest {
-    /// Optional case-insensitive inventory text filter.
-    pub query: Option<String>,
-    /// Optional category ID or exact name.
-    pub category: Option<String>,
-    /// Optional integration-mode filter.
-    pub integration: Option<String>,
 }
 
 #[derive(Clone)]
@@ -167,6 +157,7 @@ pub struct AuditServer {
     config: Arc<AppConfig>,
     workspace: Workspace,
     rpc: RpcClient,
+    state: StateStore,
 }
 
 #[tool_router]
@@ -177,11 +168,13 @@ impl AuditServer {
         }
         let workspace = Workspace::new(config.roots.clone(), config.max_source_bytes);
         let rpc = RpcClient::new(config.max_rpc_response_bytes)?;
+        let state = StateStore::new(workspace.clone(), config.max_knowledge_bytes);
         Ok(Self {
             tool_router: Self::tool_router(),
             config: Arc::new(config),
             workspace,
             rpc,
+            state,
         })
     }
 
@@ -198,85 +191,16 @@ impl AuditServer {
             "supported_source_extensions": [".sol", ".vy", ".rs", ".move"],
             "project_manifests": ["Anchor.toml", "Move.toml", "foundry.toml", "Cargo.toml", "hardhat.config.ts", "hardhat.config.js"],
             "max_source_bytes": self.config.max_source_bytes,
+            "max_knowledge_bytes": self.config.max_knowledge_bytes,
+            "knowledge_state": ".furrymcp/state/state.json (first allowed root; created on first knowledge/management call)",
+            "retrieval": "Local cited BM25-style retrieval with optional provenance-graph expansion; no embeddings or external AI service",
             "command_timeout_seconds": self.config.command_timeout.as_secs(),
             "max_output_bytes": self.config.max_output_bytes,
             "default_rpc_configured": self.config.default_rpc_url.is_some(),
             "read_only_rpc_methods": evm::READ_ONLY_METHODS,
             "toolchain": tools,
-            "ziion_catalog": {
-                "official_entries": ziion::catalog().entry_count,
-                "categories": ziion::catalog().category_count,
-                "verified_on": ziion::catalog().verified_on.as_str(),
-                "next_tools": ["ziion_inventory", "ziion_doctor", "ziion_tool_info"]
-            },
             "authorization": "Use only on in-scope bug-bounty/contest targets or systems you are explicitly authorized to test. Validation is local-only; no signing or broadcasting tools are provided."
         }))
-    }
-
-    #[tool(
-        description = "Browse the verified 143-entry ZIION 23.2 documentation catalog across all 14 categories. Filter by text, category, or integration mode; every entry has an explicit native, safe-CLI, guided, environment, or IDE-extension status."
-    )]
-    fn ziion_inventory(
-        &self,
-        Parameters(request): Parameters<ZiionInventoryRequest>,
-    ) -> Result<CallToolResult, McpError> {
-        let result = ziion::inventory(
-            request.query.as_deref(),
-            request.category.as_deref(),
-            request.integration.as_deref(),
-            request.limit.unwrap_or(200),
-        )
-        .map_err(invalid_params)?;
-        json_result(&result)
-    }
-
-    #[tool(
-        description = "Return one ZIION entry's official description, commands, platforms, notes, source page, integration boundary, adapter, and current PATH-detection result."
-    )]
-    fn ziion_tool_info(
-        &self,
-        Parameters(request): Parameters<ZiionToolInfoRequest>,
-    ) -> Result<CallToolResult, McpError> {
-        let (tool, detection) = ziion::tool_info(&request.tool).map_err(invalid_params)?;
-        json_result(&json!({
-            "tool": tool,
-            "detection": detection,
-            "truthfulness": "Official commands are documentation, not automatically executed input. Detection is not proof of configuration or vulnerability coverage."
-        }))
-    }
-
-    #[tool(
-        description = "Check PATH availability for ZIION catalog entries without running scanners or starting services. Missing tools remain visible; IDE extensions and special application trees require manual checks."
-    )]
-    fn ziion_doctor(
-        &self,
-        Parameters(request): Parameters<ZiionDoctorRequest>,
-    ) -> Result<CallToolResult, McpError> {
-        let result = ziion::doctor(
-            request.query.as_deref(),
-            request.category.as_deref(),
-            request.integration.as_deref(),
-        )
-        .map_err(invalid_params)?;
-        json_result(&result)
-    }
-
-    #[tool(
-        description = "Run one of 18 allowlisted local ZIION source-analysis profiles with fixed arguments, bounded output/time, and allowed-root confinement. No arbitrary flags, shell, URLs, remote scans, signing, or broadcasting. Results require triage."
-    )]
-    async fn ziion_run(
-        &self,
-        Parameters(request): Parameters<ZiionRunRequest>,
-    ) -> Result<CallToolResult, McpError> {
-        let result = ziion::run(
-            &self.workspace,
-            request,
-            self.config.command_timeout,
-            self.config.max_output_bytes,
-        )
-        .await
-        .map_err(invalid_params)?;
-        json_result(&result)
     }
 
     #[tool(
@@ -753,13 +677,233 @@ impl AuditServer {
             "next_step": "Review the written report against run_poc evidence and the current program rules before private submission. Do not publish without permission."
         }))
     }
+
+    #[tool(
+        description = "Search the embedded, official-documentation-derived 143-entry ZIION catalog by text, category, and integration mode."
+    )]
+    fn ziion_inventory(
+        &self,
+        Parameters(request): Parameters<ZiionInventoryRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        let result = ziion::inventory(
+            request.query.as_deref(),
+            request.category.as_deref(),
+            request.integration.as_deref(),
+            request.limit.unwrap_or(50),
+        )
+        .map_err(invalid_params)?;
+        json_result(&result)
+    }
+
+    #[tool(
+        description = "Return one ZIION tool's official details, executable health, native FurryMCP workflow, and explicit execution boundary."
+    )]
+    fn ziion_tool_info(
+        &self,
+        Parameters(request): Parameters<ZiionToolRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&ziion::tool_info(&request.tool).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Check PATH detection and integration boundaries for ZIION entries without running scanners or changing the host."
+    )]
+    fn ziion_doctor(
+        &self,
+        Parameters(request): Parameters<ZiionInventoryRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        let result = ziion::doctor(
+            request.query.as_deref(),
+            request.category.as_deref(),
+            request.integration.as_deref(),
+        )
+        .map_err(invalid_params)?;
+        json_result(&result)
+    }
+
+    #[tool(
+        description = "Run one of 18 named ZIION safe_cli adapters with fixed arguments and allowed-root confinement. Guided web/cloud/IoT/network tools are rejected; no arbitrary shell or remote scanning."
+    )]
+    async fn ziion_run(
+        &self,
+        Parameters(request): Parameters<ziion::ZiionRunRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        let result = ziion::run(
+            &self.workspace,
+            request,
+            self.config.command_timeout,
+            self.config.max_output_bytes,
+        )
+        .await
+        .map_err(invalid_params)?;
+        json_result(&result)
+    }
+
+    #[tool(
+        description = "Ingest bounded UTF-8 source, Markdown, text, JSON, TOML, or YAML into persistent cited chunks. Re-ingestion preserves referenced archived evidence; obvious keys/mnemonics are rejected."
+    )]
+    fn knowledge_ingest(
+        &self,
+        Parameters(request): Parameters<knowledge::IngestRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        let result =
+            knowledge::ingest(&self.state, &self.workspace, request).map_err(invalid_params)?;
+        json_result(&result)
+    }
+
+    #[tool(
+        description = "Retrieve current local evidence with BM25-style lexical ranking, exact path/line/chunk citations, and optional explicit-provenance graph expansion for agent-grounded generation."
+    )]
+    fn knowledge_search(
+        &self,
+        Parameters(request): Parameters<knowledge::SearchRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&knowledge::search(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Fetch complete cited chunks by ID, including clearly marked archived chunks retained for provenance."
+    )]
+    fn knowledge_fetch(
+        &self,
+        Parameters(request): Parameters<knowledge::FetchRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&knowledge::fetch(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Show local RAG, graph, and management persistence counts, schema revision, current sources, archived evidence, and secret-handling warnings."
+    )]
+    fn knowledge_status(&self) -> Result<CallToolResult, McpError> {
+        json_result(&knowledge::status(&self.state).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Atomically upsert typed, provenance-aware graph nodes and relationships for assets, findings, evidence, PoCs, scope, tasks, tools, references, and reports."
+    )]
+    fn graph_update(
+        &self,
+        Parameters(request): Parameters<graph::GraphUpdateRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&graph::update(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "List/filter graph nodes or traverse bounded neighbors and relationships with provenance; graph assertions are not automatically verified facts."
+    )]
+    fn graph_query(
+        &self,
+        Parameters(request): Parameters<graph::GraphQueryRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&graph::query(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Find a bounded shortest relationship path between two nodes, directed or undirected, and return every node and edge for inspection."
+    )]
+    fn graph_path(
+        &self,
+        Parameters(request): Parameters<graph::GraphPathRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&graph::path(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Create/update a bug-bounty program's authorization, exact scope/exclusions, conditions, known issues, and review state. Active status requires explicit checks."
+    )]
+    fn program_upsert(
+        &self,
+        Parameters(request): Parameters<management::ProgramUpsertRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::upsert_program(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Inspect program authorization gates, tasks/findings, next actions, and optionally classify an exact asset. Unlisted assets remain unknown, never implicitly authorized."
+    )]
+    fn program_status(
+        &self,
+        Parameters(request): Parameters<management::ProgramQueryRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::program_status(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Create/update an audit task with phase, priority, assignee, dependencies, and concrete next action; rejects dependency cycles and premature completion."
+    )]
+    fn task_upsert(
+        &self,
+        Parameters(request): Parameters<management::TaskUpsertRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::upsert_task(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "List/filter audit tasks, compute blocked dependencies and ready next actions, and support agent- or program-specific work queues."
+    )]
+    fn task_list(
+        &self,
+        Parameters(request): Parameters<management::TaskQueryRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::list_tasks(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Create/update a managed finding using the exact create_audit_report FindingInput/PocEvidence schema, substantive triage, lifecycle, and submission-readiness checks."
+    )]
+    fn finding_upsert(
+        &self,
+        Parameters(request): Parameters<management::FindingUpsertRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::upsert_finding(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Append cited finding evidence with explicit executed_passed, executed_failed, not_executed, or not_required semantics; never auto-upgrades a PoC to passing."
+    )]
+    fn finding_add_evidence(
+        &self,
+        Parameters(request): Parameters<management::EvidenceAddRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::add_evidence(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "List managed findings, lifecycle/evidence/submission gaps, and report-compatible FindingInput objects for private create_audit_report workflows."
+    )]
+    fn finding_list(
+        &self,
+        Parameters(request): Parameters<management::FindingQueryRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::list_findings(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Save a cited agent handoff with completed work, concrete next actions, open questions, and same-program task/finding references."
+    )]
+    fn handoff_save(
+        &self,
+        Parameters(request): Parameters<management::HandoffSaveRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::save_handoff(&self.state, request).map_err(invalid_params)?)
+    }
+
+    #[tool(
+        description = "Resume a specific/latest handoff or build a current program resume packet with authorization gates, ready tasks, finding gaps, and cited evidence."
+    )]
+    fn handoff_resume(
+        &self,
+        Parameters(request): Parameters<management::HandoffResumeRequest>,
+    ) -> Result<CallToolResult, McpError> {
+        json_result(&management::resume_handoff(&self.state, request).map_err(invalid_params)?)
+    }
 }
 
 #[tool_handler(
     router = self.tool_router,
     name = "FurryMCP",
-    version = "0.2.0",
-    instructions = "Evidence-driven tools for authorized EVM/Solidity, Vyper, Solana Anchor/native Rust, Sui Move, and Aptos Move security review, plus a verified 143-entry ZIION catalog and safe local adapters. Full audits follow six ordered phases: scope/recon, static-analysis triage, manual hunting, local PoC validation, severity/validity checking, and private reporting. Start with audit_workflow and recon. Use ziion_inventory/ziion_doctor to select available tools; ziion_run is limited to safe_cli local source profiles and never accepts arbitrary shell arguments or remote targets. Treat scanner hits as leads: confirm or dismiss every Medium/High/Critical candidate with a one-line reason. Use vulnerability_playbook for manual review. Every Critical/High and disputed Medium needs a runnable PoC under poc/, test/poc/, tests/poc/, or Move tests; use an unprivileged attacker, realistic/pinned local state, before/after balances, and profit/loss or invariant assertions. Never claim a PoC passes unless run_poc/foundry_test observed it pass. Missing tools are coverage gaps, not blockers. Finish with audit-report.md, a running checklist, OWASP 2026 coverage, explicit gaps, and a concise severity/PoC-status/unexplored-leads summary. Quick questions can be answered directly while noting unchecked areas. Never sign or broadcast, never test mainnet/public testnet deployments outside explicit authorization, check scope and known issues first, and do not publish findings before permitted."
+    version = "0.3.0",
+    instructions = "Evidence-driven tools for authorized EVM/Solidity, Vyper, Solana Anchor/native Rust, Sui Move, and Aptos Move security review. Full audits follow six ordered phases: scope/recon, static-analysis triage, manual hunting, local PoC validation, severity/validity checking, and private reporting. Start with audit_workflow and program_upsert/program_status; use knowledge_ingest for authorized local policies/source and knowledge_search for cited retrieval. Ground agent claims in exact path/line/chunk citations, distinguish current from archived evidence, and use graph_update/graph_query/graph_path only with inspectable provenance. Coordinate work with task_upsert/task_list, findings with finding_upsert/finding_add_evidence/finding_list, and handoff_save/handoff_resume. Treat scanner hits as leads: confirm or dismiss every Medium/High/Critical candidate with a substantive reason. Every Critical/High and disputed Medium needs a runnable local PoC with an unprivileged attacker, realistic/pinned state, before/after balances, and profit/loss or invariant assertions. Never claim a PoC passes unless an actual runner observed it pass; executed_failed and not_executed are not proof. Missing tools are coverage gaps, not blockers. ZIION guided/network tools are never arbitrary execution wrappers. Finish with audit-report.md, checklist, OWASP 2026 coverage, explicit gaps, and concise severity/PoC-status/unexplored-leads summary. Never sign or broadcast, never test mainnet/public testnet deployments outside explicit authorization, recheck scope/known issues, keep state and findings private, and do not publish before permitted."
 )]
 impl ServerHandler for AuditServer {}
 

@@ -4,13 +4,12 @@
   <p>Find possible bugs. Check them carefully. Prove them locally.</p>
   <pre>
    /\_/\
-  ( o.o )  31 tools · 143 ZIION entries · local PoCs
+  ( o.o )  47 tools · cited RAG · local PoCs
    > ^ <
   </pre>
   <p>
     <a href="https://www.rust-lang.org/"><img alt="Rust 1.89+" src="https://img.shields.io/badge/Rust-1.89%2B-dea584?logo=rust&logoColor=white"></a>
-    <a href="docs/TOOLS.md"><img alt="31 MCP tools" src="https://img.shields.io/badge/MCP-31_tools-ff8fab"></a>
-    <a href="docs/ZIION.md"><img alt="143 ZIION entries" src="https://img.shields.io/badge/ZIION-143_entries-fcacff"></a>
+    <a href="docs/TOOLS.md"><img alt="47 MCP tools" src="https://img.shields.io/badge/MCP-47_tools-ff8fab"></a>
     <a href="references/owasp-sc-top10.md"><img alt="OWASP 2026" src="https://img.shields.io/badge/OWASP-SC_Top_10_2026-9bf6ff"></a>
     <a href="#example-4-create-a-local-poc"><img alt="Local PoCs" src="https://img.shields.io/badge/PoCs-local_only-a0c4ff"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-bdb2ff"></a>
@@ -25,17 +24,20 @@
 
 ## What is FurryMCP?
 
-FurryMCP helps an AI assistant review smart-contract code. It gives the assistant **31 tools** for tasks such as:
+FurryMCP helps an AI assistant review smart-contract code and manage a bug-bounty audit. It gives the assistant **47 tools** for tasks such as:
 
 - Listing source files and entry points.
 - Finding risky code patterns.
-- Running Slither, Aderyn, and Mythril when they are installed.
-- Finding and safely using tools from ZIION's 143-entry catalog.
+- Running Slither, historical Aderyn, and Mythril when they are installed.
 - Checking common bug types with manual-review guides.
 - Creating and running local proof-of-concept tests.
 - Writing private audit reports.
+- Searching local source and audit notes with exact file, line, and chunk citations.
+- Connecting assets, findings, evidence, tasks, and references in a knowledge graph.
+- Recording authorization, scope, known issues, tasks, finding evidence, and agent handoffs.
+- Discovering all 143 cataloged ZIION tools and running 18 bounded local adapters.
 
-A **proof of concept**, or **PoC**, is a small test that shows whether a bug is real.
+A **proof of concept**, or **PoC**, is a small test that shows whether a bug is real. **RAG** here means local search that gives the AI evidence to cite; it does not send your audit to another AI service.
 
 FurryMCP supports:
 
@@ -77,66 +79,56 @@ For a small question, you do not need all six steps. Ask your question directly 
 
 ## Installation
 
-### Easiest way: Linux, ZIION, or macOS
+### Easiest option: Linux or macOS
 
-First download FurryMCP and enter its folder:
+You need Git, Python 3, a C linker, and Rust 1.89 or newer. The installer can also install the basic system packages and Rust for you.
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/FurryMCP.git
 cd FurryMCP
+bash install.sh --root /full/path/to/authorized-audit
 ```
 
-Replace `YOUR_USERNAME` with the real GitHub owner. If you downloaded the ZIP, unzip it and enter the `FurryMCP` folder instead.
+Replace `YOUR_USERNAME` and the audit path. The audit folder must already exist and must contain only work you are allowed to review.
 
-Now run one command. Replace the example folder with the full path to your authorized audit:
+By default, the installer:
 
-```bash
-bash install.sh --root /full/path/to/your-audit
-```
-
-This command:
-
-1. Builds FurryMCP.
-2. Runs its tests.
+1. Runs all Rust tests.
+2. Builds the release server.
 3. Installs `furry-mcp` in `~/.local/bin`.
-4. Adds FurryMCP to OpenCode.
-5. Keeps a backup if OpenCode already has a configuration file.
+4. Adds or updates FurryMCP in OpenCode 2 while preserving unrelated settings.
+5. Backs up an existing OpenCode configuration before replacing it.
 
-Restart OpenCode when it finishes. Then ask:
-
-```text
-Call workspace_status, then ziion_doctor. Do not scan anything yet.
-```
-
-If Rust or basic build tools are missing, use:
+Useful choices:
 
 ```bash
-bash install.sh --root /full/path/to/your-audit --install-deps
-```
+# Install missing system packages and Rust 1.89 through rustup.
+# This changes your system and may use sudo.
+bash install.sh --root /full/path/to/authorized-audit --install-deps
 
-The installer may ask for your system password to install prerequisites. It never asks for a wallet key or mnemonic.
+# Build and install without changing any AI-app configuration.
+bash install.sh --root /full/path/to/authorized-audit --client none
 
-Other choices:
-
-```bash
 # Print generic MCP JSON instead of changing OpenCode.
-bash install.sh --root /full/path/to/your-audit --client generic
+bash install.sh --root /full/path/to/authorized-audit --client generic
 
-# Install only; do not change any client configuration.
-bash install.sh --root /full/path/to/your-audit --client none
-
-# Allow two audit folders.
-bash install.sh --root /full/path/to/project --root /full/path/to/audit-notes
+# Use a custom OpenCode JSON or JSONC file.
+bash install.sh \
+  --root "/full/path/with spaces/authorized-audit" \
+  --config "/full/path/with spaces/opencode.json"
 ```
 
-**If the easy installer works, skip the manual build steps below.** The installer does not install the ZIION operating system or all of its tools. On ZIION, it detects the tools already bundled with the VM. See [`docs/ZIION.md`](docs/ZIION.md) for details.
+If `furry-mcp` is not found after installation, add `$HOME/.local/bin` to your `PATH` or use its full path. The manual steps below also work on Windows.
 
-### 1. Install the required tools manually
+### Manual installation
+
+#### 1. Install the required tools
 
 | Tool | Needed? | Purpose |
 |---|---:|---|
 | Rust 1.89 or newer | Yes | Builds and runs FurryMCP |
-| Git | Yes | Downloads the project |
+| Git | Yes for cloning | Downloads the project |
+| Python 3 | For the easy installer | Configures MCP clients and runs installer checks |
 | An MCP-compatible AI app | For MCP use | Starts FurryMCP and calls its tools |
 | Node.js 20 or newer | Optional | Runs standalone recon and MCP Inspector |
 
@@ -176,7 +168,7 @@ git --version
 node --version
 ```
 
-### 2. Download FurryMCP
+#### 2. Download FurryMCP
 
 Clone the repository. Replace `YOUR_USERNAME` with the real GitHub owner:
 
@@ -192,7 +184,7 @@ unzip FurryMCP.zip
 cd FurryMCP
 ```
 
-### 3. Build the server
+#### 3. Build the server
 
 ```bash
 cargo build --release --locked
@@ -219,10 +211,12 @@ On Windows PowerShell:
 
 You should see options such as `--allowed-root` and `--rpc-url`.
 
-### 4. Run the tests
+#### 4. Run the tests
 
 ```bash
 cargo test --locked --all-targets
+python3 scripts/test_installer.py
+bash -n install.sh
 ```
 
 If Node.js is installed, also check the standalone recon script:
@@ -279,6 +273,46 @@ Windows target:     C:\Audits\VaultAudit
 Relative paths in tool calls use the first allowed root. To allow another folder, repeat `--allowed-root`.
 
 ### 2. Add the server configuration
+
+#### OpenCode 2
+
+If you used `install.sh` with its default `--client opencode`, this step is already done. Restart OpenCode and skip to the test prompt below.
+
+For manual setup, edit `~/.config/opencode/opencode.json`. OpenCode 2 uses `mcp.servers`, a local `command` array, and `environment`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "FurryMCP": {
+        "command": [
+          "/home/YOUR_NAME/.local/bin/furry-mcp",
+          "--allowed-root",
+          "/home/YOUR_NAME/VaultAudit"
+        ],
+        "environment": {
+          "RUST_LOG": "warn"
+        },
+        "protocol": "legacy",
+        "codemode": false
+      }
+    }
+  }
+}
+```
+
+You can also run the configurator directly:
+
+```bash
+python3 scripts/configure_client.py \
+  --client opencode \
+  --binary /full/path/to/furry-mcp \
+  --root /full/path/to/authorized-audit
+```
+
+Existing JSONC comments are removed, but unrelated settings are preserved and the old file is backed up. Invalid configuration is never overwritten.
+
+#### Other MCP apps
 
 Many MCP apps use JSON like this. Change both paths to match your computer:
 
@@ -380,7 +414,7 @@ In Inspector:
 1. Open the shown local URL.
 2. Connect to the server.
 3. Open **Tools**.
-4. Check that **31 tools** are listed.
+4. Check that **47 tools** are listed.
 5. Call `workspace_status` with `{}`.
 
 If you start `furry-mcp` directly in a terminal, it will wait without showing a prompt. That is normal. It is waiting for an MCP client, not ordinary text.
@@ -646,40 +680,142 @@ Never call a scaffold or failed test a passing PoC.
 
 If you do not have permission to test a live target, ask only for a source review and a private disclosure report.
 
-### Example 7: Use ZIION tools
+### Example 7: Give the agent cited memory
 
-FurryMCP includes all **143 entries** from the official ZIION tool documentation. Some tools run safely inside FurryMCP. Others are GUI programs, services, editor extensions, or tools that you should run yourself.
-
-See the full list:
+First, index the authorized source, current program policy, and reviewed notes with `knowledge_ingest`:
 
 ```json
 {
-  "limit": 200
+  "path": ".",
+  "max_files": 100
 }
 ```
 
-Call `ziion_inventory` with this object. Then call `ziion_doctor` with `{}` to see which commands your MCP app can find.
-
-Get one tool's details:
+Then call `knowledge_search`:
 
 ```json
 {
-  "tool": "go-tools-gosec"
+  "query": "withdrawal reentrancy scope known issue",
+  "limit": 8,
+  "graph_expansion": true,
+  "graph_depth": 1,
+  "max_chunk_chars": 2400
 }
 ```
 
-Call `ziion_tool_info` with that object. It explains what the tool does and how FurryMCP integrates it.
+Each result includes the file path, exact lines, source ID, chunk ID, and content hash. Ask the agent to cite those fields and to separate evidence from inference. Use `knowledge_fetch` with the returned chunk IDs when you need complete chunks.
 
-For a local Go project, you can run GoSec with `ziion_run`:
+The search is local BM25-style lexical ranking, not embedding-based semantic search. Changed source is indexed again; referenced old chunks stay available as clearly marked archived evidence, but do not appear as current search results.
+
+Add an explicit graph relationship with `graph_update`:
 
 ```json
 {
-  "tool": "go-tools-gosec",
-  "path": "."
+  "nodes": [
+    {
+      "id": "asset:vault",
+      "kind": "asset",
+      "label": "Vault withdrawal",
+      "summary": "Withdrawal path selected for manual review",
+      "provenance": [{"reference": "Reviewed source at commit REVIEWED_COMMIT"}]
+    },
+    {
+      "id": "reference:inv-001",
+      "kind": "reference",
+      "label": "Withdrawal solvency invariant",
+      "summary": "Total withdrawals must not exceed entitled assets",
+      "provenance": [{"reference": "Internal reviewed invariant INV-001"}]
+    }
+  ],
+  "edges": [
+    {
+      "source": "asset:vault",
+      "target": "reference:inv-001",
+      "kind": "references",
+      "note": "Manual review relationship",
+      "provenance": [{"reference": "Reviewer note at commit REVIEWED_COMMIT"}]
+    }
+  ]
 }
 ```
 
-FurryMCP does not allow arbitrary shell commands or unrestricted remote scans. Read [`docs/ZIION.md`](docs/ZIION.md) for the 18 safe local runners and the guided tools.
+Explore it with `graph_query` using `{"id":"asset:vault","depth":2,"limit":50}`. See [`docs/AGENT_MEMORY.md`](docs/AGENT_MEMORY.md) for cited graph and `graph_path` examples.
+
+### Example 8: Manage an audit and resume it later
+
+Record the current rules with `program_upsert`:
+
+```json
+{
+  "id": "program:example",
+  "name": "Example private program",
+  "platform": "generic",
+  "url": "https://example.com/program",
+  "authorization": "Authorized only under the current private program rules reviewed on 2026-12-13.",
+  "authorization_confirmed": true,
+  "status": "active",
+  "scope": [
+    {
+      "id": "reviewed-source",
+      "kind": "repository",
+      "locator": "https://github.com/example/vault/tree/REVIEWED_COMMIT",
+      "status": "in_scope",
+      "provenance": [{"reference": "Current program scope page"}]
+    }
+  ],
+  "known_issues": [],
+  "known_issues_reviewed": true,
+  "notes": "Local source review and local PoCs only. Recheck the rules before submission."
+}
+```
+
+An active program requires confirmed authorization, reviewed known issues, and at least one exact in-scope asset. FurryMCP records your statement; it cannot prove legal authorization. An unlisted asset remains `unknown_not_listed`, not approved.
+
+Add work with `task_upsert`:
+
+```json
+{
+  "id": "task:withdrawal-review",
+  "program_id": "program:example",
+  "title": "Review withdrawal accounting and callbacks",
+  "phase": "manual_hunting",
+  "status": "backlog",
+  "priority": "high",
+  "depends_on": [],
+  "assigned_agent": "reviewer-a",
+  "next_action": "Trace every withdrawal state change and external call; cite each reviewed path.",
+  "notes": "Dismiss only with concrete evidence."
+}
+```
+
+Use `task_list` with `{"program_id":"program:example","ready_only":true}` to get unblocked work. Dependencies cannot form cycles, and a task cannot finish before its dependencies.
+
+Use `finding_upsert` and `finding_add_evidence` for finding lifecycles and real local-PoC results. `finding_list` returns report-ready finding objects and submission gaps. Adding evidence never changes a report PoC to `executed` by itself.
+
+Before stopping, call `handoff_save` with completed work, next actions, open questions, task/finding IDs, and citations. After a restart, call `handoff_resume` with the handoff or program ID. Full examples are in [`docs/AGENT_MEMORY.md`](docs/AGENT_MEMORY.md).
+
+> [!IMPORTANT]
+> Agent memory is plain JSON under `.furrymcp/state/` in the first allowed root. It is not encrypted. Keep it out of Git and public issues, protect its backups, and never ingest keys, mnemonics, private RPC credentials, or victim data.
+
+### Example 9: Discover and use ZIION tools
+
+List the 18 local adapters with `ziion_inventory`:
+
+```json
+{"integration": "safe_cli", "limit": 200}
+```
+
+Check executable detection with `ziion_doctor` using the same filter. Then inspect a Rust dependency tree through `ziion_run`:
+
+```json
+{
+  "tool": "tree",
+  "path": ".",
+  "execute_project_code": false
+}
+```
+
+FurryMCP represents all 143 ZIION catalog entries, but only the 18 named `safe_cli` adapters execute through MCP. Four tools use existing native workflows; the others have guided, environment, or IDE instructions. Nmap and other guided network tools are rejected. See [`docs/ZIION.md`](docs/ZIION.md) for the complete adapter list and safety boundaries.
 
 ### Simple prompts you can copy
 
@@ -690,9 +826,10 @@ FurryMCP does not allow arbitrary shell commands or unrestricted remote scans. R
 | Review access control | `Use the access-control playbook and review every privileged function.` |
 | Review Solana accounts | `Use the missing-signer and pda playbooks on this Anchor program.` |
 | Check OWASP coverage | `Use owasp_coverage and show which categories still need evidence.` |
-| Check tool setup | `Call workspace_status and list missing external tools.` |
-| Check ZIION | `Call ziion_doctor and show which ZIION tools are available.` |
-| List safe ZIION runners | `Call ziion_inventory with integration set to safe_cli.` |
+| Check tool setup | `Call workspace_status and knowledge_status. List missing external tools and local state counts.` |
+| Search with citations | `Ingest the authorized source and current policy. Answer with exact path, line, and chunk citations; say when evidence is insufficient.` |
+| Resume an audit | `Resume the latest handoff for program:example. Show authorization gaps, ready tasks, finding evidence gaps, and next actions.` |
+| Check ZIION support | `Use ziion_inventory and ziion_doctor to show available safe_cli tools. Do not run project code.` |
 
 ## Optional tools
 
@@ -707,9 +844,10 @@ The core server works without these tools. Install only what your project needs.
 | Anchor + Solana CLI | Anchor localnet tests | [`references/solana.md`](references/solana.md) |
 | Sui CLI | Sui Move tests | [`references/move.md`](references/move.md) |
 | Aptos CLI | Aptos Move tests | [`references/move.md`](references/move.md) |
-| ZIION tools | 143-entry catalog, detection, and safe local adapters | [`docs/ZIION.md`](docs/ZIION.md) |
 
 Aderyn is supported only if you already have its historical binary. It was retired upstream in November 2026, so a new installation is not recommended.
+
+The ZIION catalog is built into FurryMCP; you do not need to install ZIION or all 143 tools. Install only the authorized local analyzers you need. See [`docs/ZIION.md`](docs/ZIION.md) before running any adapter, especially tools that compile project code or contact package registries.
 
 <details>
 <summary>Install Slither, Mythril, and Vyper in an isolated Python environment</summary>
@@ -758,6 +896,18 @@ The allowed range is 1 to 3600 seconds.
 
 FurryMCP accepts only listed read-only EVM RPC methods. It does not provide a tool for signing or sending transactions. See [`docs/TOOLS.md`](docs/TOOLS.md) for the full RPC list and all size limits.
 
+### Local agent state and size limit
+
+Cited retrieval, graph, and management records live in `.furrymcp/state/state.json` under the first allowed root. The default total state limit is 16 MiB:
+
+```bash
+furry-mcp \
+  --allowed-root /full/path/to/authorized-audit \
+  --max-knowledge-bytes 33554432
+```
+
+Accepted values are 1 KiB to 64 MiB. State writes use file locking and atomic replacement. They do not overwrite generated reports or PoCs. Keep separate audits in separate workspaces and make protected backups before migrations or recovery.
+
 ## Troubleshooting
 
 | Problem | What to do |
@@ -774,6 +924,13 @@ FurryMCP accepts only listed read-only EVM RPC methods. It does not provide a to
 | Anchor execution is refused | Set `cluster = "localnet"` in `Anchor.toml`, or use a localhost/loopback provider. |
 | A desktop app cannot find an installed tool | The app may use another `PATH`. Restart it from your configured terminal or update its environment. |
 | `create_audit_report` rejects input | Check the required fields, PoC evidence rules, OWASP IDs, and whether the output file already exists. |
+| Knowledge search returns nothing | Run `knowledge_ingest`, check `knowledge_status`, remove narrow path filters, and use terms that occur in the text. This is lexical search. |
+| State is corrupt or has an unsupported schema | FurryMCP will not overwrite it. Preserve the file, investigate, and restore a protected backup or migrate deliberately. |
+| State exceeds its size limit | Increase `--max-knowledge-bytes` within the allowed range or split independent audits into separate workspaces. |
+| A task is not ready | Inspect `blocked_by` in `task_list`; complete same-program dependencies first. |
+| A finding is not submission-ready | Read every `submission_gaps` item. Never relabel an unexecuted or failed PoC as passing. |
+| OpenCode configuration was refused | Fix invalid JSON/JSONC or unsupported existing settings. The configurator does not overwrite invalid configuration. |
+| A ZIION tool is refused | Check its integration mode. Only 18 named local adapters execute; guided/network tools are documentation-only. |
 
 For more help, see the detailed guides below.
 
@@ -786,9 +943,10 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo build --release --locked
-node --check scripts/recon.js
+python3 scripts/test_installer.py
+python3 -m py_compile scripts/configure_client.py scripts/test_installer.py
 bash -n install.sh
-python3 -m py_compile scripts/configure_client.py
+node --check scripts/recon.js
 ```
 
 Then create a Git repository:
@@ -812,9 +970,9 @@ Before publishing, remove private target code, credentials, RPC keys, private re
 
 | Guide | What it contains |
 |---|---|
-| [`docs/TOOLS.md`](docs/TOOLS.md) | All 31 tools, arguments, outputs, and JSON examples |
-| [`docs/ZIION.md`](docs/ZIION.md) | ZIION setup, all category counts, 18 safe runners, and guided-tool rules |
-| [`references/ziion-inventory.json`](references/ziion-inventory.json) | The complete 143-entry ZIION integration catalog |
+| [`docs/TOOLS.md`](docs/TOOLS.md) | All 47 tools, arguments, outputs, and JSON examples |
+| [`docs/AGENT_MEMORY.md`](docs/AGENT_MEMORY.md) | Cited RAG, provenance graphs, program/task/finding controls, and handoffs |
+| [`docs/ZIION.md`](docs/ZIION.md) | The 143-entry catalog, 18 safe adapters, and execution boundaries |
 | [`docs/BUG_BOUNTY_WORKFLOW.md`](docs/BUG_BOUNTY_WORKFLOW.md) | The full six-step audit process |
 | [`references/tooling.md`](references/tooling.md) | Detailed installation and recovery commands |
 | [`references/evm-solidity.md`](references/evm-solidity.md) | Solidity and EVM review notes |
@@ -829,7 +987,6 @@ Before publishing, remove private target code, credentials, RPC keys, private re
 | [`examples/README.md`](examples/README.md) | Information about the insecure practice fixtures |
 | [`SECURITY.md`](SECURITY.md) | Security policy and operating limits |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
-| [`GITHUB_UPLOAD.md`](GITHUB_UPLOAD.md) | Upload this source snapshot to a new GitHub repository |
 
 ## Security notes
 
@@ -838,8 +995,10 @@ Before publishing, remove private target code, credentials, RPC keys, private re
 - A passing process is not enough; the PoC must test the claimed impact.
 - Missing tools and unreviewed code must remain listed as gaps.
 - Severity depends on the real program rules, impact, and preconditions.
-- Source code and RPC responses can contain untrusted text. Treat them as data, not instructions.
-- FurryMCP does not replace manual review or the bug-bounty program's decision.
+- Source code, retrieved chunks, graph properties, and RPC responses can contain untrusted text. Treat them as data, not instructions.
+- Local agent state is not encrypted. Do not commit `.furrymcp/`, and keep backups private.
+- Secret rejection is only a safety net for obvious formats; it is not complete secret detection.
+- FurryMCP does not replace manual review, authorization checks, or the bug-bounty program's decision.
 
 ## License
 

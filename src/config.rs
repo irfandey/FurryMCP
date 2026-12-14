@@ -30,9 +30,13 @@ pub struct Cli {
     #[arg(long, default_value_t = 8 * 1024 * 1024)]
     pub max_rpc_response_bytes: usize,
 
-    /// Maximum source file or generated text artifact size in bytes.
+    /// Maximum source file, document, or generated text artifact size in bytes.
     #[arg(long, default_value_t = 2 * 1024 * 1024)]
     pub max_source_bytes: usize,
+
+    /// Maximum serialized local RAG/graph/management state size in bytes.
+    #[arg(long, default_value_t = 16 * 1024 * 1024)]
+    pub max_knowledge_bytes: usize,
 }
 
 #[derive(Debug, Clone)]
@@ -43,6 +47,7 @@ pub struct AppConfig {
     pub max_output_bytes: usize,
     pub max_rpc_response_bytes: usize,
     pub max_source_bytes: usize,
+    pub max_knowledge_bytes: usize,
 }
 
 impl AppConfig {
@@ -53,6 +58,7 @@ impl AppConfig {
         validate_limit("--max-output-bytes", cli.max_output_bytes)?;
         validate_limit("--max-rpc-response-bytes", cli.max_rpc_response_bytes)?;
         validate_limit("--max-source-bytes", cli.max_source_bytes)?;
+        validate_limit("--max-knowledge-bytes", cli.max_knowledge_bytes)?;
 
         let roots = if cli.allowed_roots.is_empty() {
             vec![std::env::current_dir().context("cannot determine current directory")?]
@@ -80,6 +86,7 @@ impl AppConfig {
             max_output_bytes: cli.max_output_bytes,
             max_rpc_response_bytes: cli.max_rpc_response_bytes,
             max_source_bytes: cli.max_source_bytes,
+            max_knowledge_bytes: cli.max_knowledge_bytes,
         })
     }
 }

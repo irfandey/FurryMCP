@@ -4,16 +4,6 @@ FurryMCP itself needs only Rust. External analyzers and test runners are optiona
 
 ## Core server
 
-The easiest Linux, ZIION, or macOS setup is:
-
-```bash
-bash install.sh --root /absolute/path/to/audit-target
-```
-
-Add `--install-deps` when Rust or basic prerequisites are missing, `--client generic` to print MCP JSON, or `--client none` to avoid client changes. The installer does not install ZIION itself or its complete tool bundle. See [`../docs/ZIION.md`](../docs/ZIION.md).
-
-Manual prerequisites:
-
 - Rust **1.89 or newer** (the dependency tree's MSRV).
 - Node.js **20 or newer** only for `scripts/recon.js` and MCP Inspector.
 - Git for cloning and recording the exact target commit.

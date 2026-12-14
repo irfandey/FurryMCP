@@ -2,22 +2,36 @@
 
 All notable changes to this project are documented here. The format is based on Keep a Changelog and the project follows Semantic Versioning.
 
-## [0.2.0] - 2026-12-11
+## [0.3.0] - 2026-12-13
 
 ### Added
 
-- Verified ZIION 23.2 documentation snapshot with **143 entries across 14 categories**, embedded in the server and stored in `references/ziion-inventory.json`.
-- Four MCP tools: `ziion_inventory`, `ziion_tool_info`, `ziion_doctor`, and `ziion_run`, bringing the server to **31 tools**.
-- Explicit integration status for every ZIION entry: 4 native, 18 safe-CLI, 87 guided, 13 environment, and 21 IDE-extension entries.
-- Bounded local adapters for Manticore, Solgraph, Echidna, selected Cargo checks, and seven Go analysis tools; no arbitrary flags, shell commands, URLs, or remote targets.
-- Unique confined artifact directories for Manticore and Echidna and explicit project-code acknowledgement for Clippy.
-- One-command Linux/ZIION/macOS installer with optional dependency setup, user-local binary installation, tests, generic MCP JSON, and backup-preserving OpenCode configuration.
-- ZIION integration guide, updated beginner README, tool reference, installer validation, and expanded live MCP stdio coverage.
+- Sixteen persistent agent-support tools: four cited-retrieval tools, three provenance-graph tools, and nine program/task/finding/handoff management tools, bringing the server to **47 tools**.
+- Local BM25-style lexical RAG over authorized UTF-8 source, policies, reports, and configuration with exact path, line, source, chunk, and content-hash citations. No external vector database, embedding service, or AI call is required.
+- Current-versus-archived evidence handling: referenced old chunks remain fetchable for historical provenance, while unreferenced obsolete chunks are pruned and direct search uses current chunks only.
+- Typed knowledge-graph nodes and edges with reviewer-supplied provenance, bounded neighbor traversal, and shortest-path queries. Missing provenance remains an explicit reviewer assertion.
+- Program activation gates for explicit authorization, known-issue review, and exact in-scope assets; exact asset classification never treats an unlisted asset as authorized.
+- Audit task dependencies, cycle rejection, priorities, assignees, blocked/ready queues, and concrete next actions.
+- Report-compatible finding lifecycles, separate evidence records, and submission-readiness checks that require real executed local-PoC evidence for Critical/High/disputed Medium findings.
+- Resumable cited agent handoffs that survive MCP server restarts.
+- Schema-versioned local JSON state with interprocess locking, atomic replacement, size limits, restrictive Unix permissions, and rejection of obvious labeled private keys, mnemonics, PEM private keys, and URL password credentials.
+- Detailed agent-memory guide and live MCP tests for citations, graph expansion, management controls, restart recovery, and archived provenance.
 
 ### Changed
 
-- Package and MCP server version updated to 0.2.0.
-- `workspace_status` now includes ZIION catalog metadata and discovery next steps.
+- Expanded `FindingInput` and `PocEvidence` reuse so managed findings feed directly into `create_audit_report` without a second report schema.
+- Added `--max-knowledge-bytes` and bounded document ingestion alongside existing source and process limits.
+
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- Embedded **143-entry** ZIION catalog derived from the official documentation index and 14 category pages.
+- Four ZIION tools: `ziion_inventory`, `ziion_tool_info`, `ziion_doctor`, and `ziion_run`.
+- Explicit `native`, `safe_cli`, `guided`, `environment`, and `ide_extension` integration modes, with 18 bounded local CLI adapters and no arbitrary shell or unrestricted network-scanner wrapper.
+- Easy `install.sh` workflow with optional dependency setup, release build, tests, and OpenCode/generic/none client modes.
+- OpenCode 2 JSON/JSONC configuration with backups, unrelated-setting preservation, paths-with-spaces support, and invalid-configuration refusal.
+- ZIION integration guide, installer/catalog tests, and GitHub upload instructions.
 
 ## [0.1.0] - 2026-12-07
 

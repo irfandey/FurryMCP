@@ -1,120 +1,153 @@
 #!/usr/bin/env python3
-"""Merge FurryMCP into an MCP client configuration without shell interpolation."""
+"""Configure an MCP client without replacing unrelated settings."""
 
 import argparse
-import datetime
+import datetime as dt
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
 
 
-def parse_args():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--client", choices=("opencode", "generic"), required=True)
-    parser.add_argument("--binary", required=True)
-    parser.add_argument("--root", action="append", required=True)
-    return parser.parse_args()
+def strip_jsonc(text: str) -> str:
+    """Remove JSONC comments/trailing commas while preserving string contents."""
+    output = []
+    in_string = False
+    escaped = False
+    index = 0
+    while index < len(text):
+        char = text[index]
+        nxt = text[index + 1] if index + 1 < len(text) else ""
+        if in_string:
+            output.append(char)
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            index += 1
+            continue
+        if char == '"':
+            in_string = True
+            output.append(char)
+            index += 1
+        elif char == "/" and nxt == "/":
+            index += 2
+            while index < len(text) and text[index] not in "\r\n":
+                index += 1
+        elif char == "/" and nxt == "*":
+            end = text.find("*/", index + 2)
+            if end < 0:
+                raise ValueError("unterminated JSONC block comment")
+            index = end + 2
+        else:
+            output.append(char)
+            index += 1
+    cleaned = "".join(output)
+    # A comma is trailing only when the next non-whitespace character closes a container.
+    return re.sub(r",(?=\s*[}\]])", "", cleaned)
 
 
-def read_json(path):
+def load_config(path: Path):
     if not path.exists():
         return {}
-    try:
-        with path.open("r", encoding="utf-8") as handle:
-            value = json.load(handle)
-    except (OSError, json.JSONDecodeError) as error:
-        raise RuntimeError(
-            f"Cannot safely merge {path}: {error}. "
-            "Back up the file, convert JSONC/comments to valid JSON, or merge the printed "
-            "generic configuration manually. The existing file was not changed."
-        ) from error
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"configuration must be a real file, not a symlink: {path}")
+    text = path.read_text(encoding="utf-8")
+    if not text.strip():
+        return {}
+    value = json.loads(strip_jsonc(text))
     if not isinstance(value, dict):
-        raise RuntimeError(f"Cannot safely merge {path}: the top level must be an object.")
+        raise ValueError("OpenCode configuration root must be a JSON object")
     return value
 
 
-def atomic_write(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    backup = None
-    if path.exists():
-        stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        backup = path.with_name(f"{path.name}.backup-{stamp}")
-        shutil.copy2(path, backup)
-    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
-    try:
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            json.dump(value, handle, indent=2, ensure_ascii=False)
-            handle.write("\n")
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(temporary_name, path)
-    except Exception:
-        try:
-            os.unlink(temporary_name)
-        except FileNotFoundError:
-            pass
-        raise
-    return backup
-
-
-def main():
-    args = parse_args()
-    binary = str(Path(args.binary).expanduser().resolve(strict=True))
-    roots = [str(Path(root).expanduser().resolve(strict=True)) for root in args.root]
-    command = [binary]
-    for root in roots:
-        command.extend(("--allowed-root", root))
-    command.extend(("--command-timeout-secs", "180"))
-
-    if args.client == "generic":
-        value = {
-            "mcpServers": {
-                "FurryMCP": {
-                    "command": binary,
-                    "args": command[1:],
-                    "env": {"RUST_LOG": "warn"},
-                }
-            }
-        }
-        print(json.dumps(value, indent=2))
-        return
-
-    config_path = Path(
-        os.environ.get(
-            "OPENCODE_CONFIG", str(Path.home() / ".config" / "opencode" / "opencode.json")
-        )
-    ).expanduser()
-    config = read_json(config_path)
-    config.setdefault("$schema", "https://opencode.ai/config.json")
-    mcp = config.setdefault("mcp", {})
-    if not isinstance(mcp, dict):
-        raise RuntimeError(f"Cannot safely merge {config_path}: 'mcp' must be an object.")
-    servers = mcp.setdefault("servers", {})
-    if not isinstance(servers, dict):
-        raise RuntimeError(
-            f"Cannot safely merge {config_path}: 'mcp.servers' must be an object."
-        )
-    servers["furrymcp"] = {
-        "type": "local",
-        "command": command,
+def opencode_server(binary: Path, root: Path):
+    return {
+        "command": [str(binary), "--allowed-root", str(root)],
         "environment": {"RUST_LOG": "warn"},
         "protocol": "legacy",
         "codemode": False,
-        "enabled": True,
     }
-    backup = atomic_write(config_path, config)
-    print(f"OpenCode configuration: {config_path}")
+
+
+def configure_opencode(config_path: Path, binary: Path, root: Path):
+    config = load_config(config_path)
+    mcp = config.setdefault("mcp", {})
+    if not isinstance(mcp, dict):
+        raise ValueError("existing 'mcp' setting must be an object")
+    servers = mcp.setdefault("servers", {})
+    if not isinstance(servers, dict):
+        raise ValueError("existing 'mcp.servers' setting must be an object")
+    servers["FurryMCP"] = opencode_server(binary, root)
+
+    config_path.parent.mkdir(parents=True, exist_ok=True)
+    backup = None
+    if config_path.exists():
+        stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+        backup = config_path.with_name(f"{config_path.name}.bak-{stamp}-{os.getpid()}")
+        shutil.copy2(config_path, backup)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{config_path.name}.", suffix=".tmp", dir=config_path.parent
+    )
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            json.dump(config, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, 0o600)
+        os.replace(temporary, config_path)
+    except Exception:
+        temporary.unlink(missing_ok=True)
+        raise
+    return config_path, backup
+
+
+def generic_config(binary: Path, root: Path):
+    return {
+        "mcpServers": {
+            "FurryMCP": {
+                "command": str(binary),
+                "args": ["--allowed-root", str(root)],
+                "env": {"RUST_LOG": "warn"},
+            }
+        }
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--client", choices=["opencode", "generic", "none"], required=True)
+    parser.add_argument("--binary", type=Path, required=True)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--config", type=Path)
+    args = parser.parse_args()
+    binary = args.binary.expanduser().resolve(strict=True)
+    root = args.root.expanduser().resolve(strict=True)
+    if not binary.is_file() or not root.is_dir():
+        parser.error("binary must be a file and root must be a directory")
+    if args.client == "none":
+        return
+    if args.client == "generic":
+        print(json.dumps(generic_config(binary, root), indent=2))
+        return
+    default = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "opencode" / "opencode.json"
+    config_path = (args.config or default).expanduser()
+    try:
+        configured, backup = configure_opencode(config_path, binary, root)
+    except (ValueError, json.JSONDecodeError, OSError) as error:
+        raise SystemExit(f"Refusing to replace invalid or unsupported configuration: {error}")
+    print(f"OpenCode configuration written: {configured}")
     if backup:
-        print(f"Previous configuration backup: {backup}")
-    print(f"Allowed roots: {', '.join(roots)}")
+        print(f"Previous configuration backed up: {backup}")
+    print("JSONC comments are not preserved; unrelated settings are retained. Restart OpenCode.")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (OSError, RuntimeError) as error:
-        print(f"Configuration error: {error}", file=sys.stderr)
-        sys.exit(2)
+    main()

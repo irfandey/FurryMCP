@@ -147,7 +147,7 @@ mod tests {
     }
 }
 
-#[derive(Debug, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct PocEvidence {
     /// Relative PoC path under poc/, test/poc/, tests/poc/, or the Move tests directory.
     pub path: String,
@@ -163,7 +163,7 @@ pub struct PocEvidence {
     pub profit_and_loss: Option<String>,
 }
 
-#[derive(Debug, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct FindingInput {
     pub id: String,
     pub title: String,
@@ -595,7 +595,7 @@ pub fn render_audit_report(input: &AuditReportInput) -> Result<RenderedAuditRepo
     })
 }
 
-fn validate_finding(finding: &FindingInput) -> Result<(), String> {
+pub(crate) fn validate_finding(finding: &FindingInput) -> Result<(), String> {
     validate_line("finding id", &finding.id, 64)?;
     validate_length("finding title", &finding.title, 500)?;
     validate_length("root_cause", &finding.root_cause, 30_000)?;

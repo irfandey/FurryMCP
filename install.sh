@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
-# FurryMCP user-local installer. No sudo is used unless --install-deps needs it.
-set -Eeuo pipefail
-
-CLIENT="opencode"
-INSTALL_DEPS=0
-RUN_TESTS=1
-INSTALL_DIR="${FURRYMCP_INSTALL_DIR:-$HOME/.local/bin}"
-ROOTS=()
+set -euo pipefail
 
 usage() {
   cat <<'EOF'
@@ -16,190 +9,141 @@ Usage:
   bash install.sh --root /full/path/to/authorized-audit [options]
 
 Options:
-  --root PATH          Allowed audit folder. Repeat for more folders. Required.
-  --client NAME        opencode (default), generic, or none.
-  --install-deps       Install missing Git/curl/Python/compiler prerequisites and rustup.
-                       May ask for sudo on Debian/ZIION or Arch Linux.
-  --skip-tests         Build without running the Rust test suite.
-  --install-dir PATH   Binary directory. Default: ~/.local/bin.
-  -h, --help           Show this help.
+  --root PATH          Authorized audit workspace (required)
+  --client NAME        opencode (default), generic, or none
+  --config PATH        Custom OpenCode JSON/JSONC configuration path
+  --prefix PATH        Installation prefix (default: ~/.local)
+  --install-deps       Opt in to system packages and rustup toolchain setup
+  -h, --help           Show this help
 
 Examples:
-  bash install.sh --root "$HOME/audits/VaultAudit"
-  bash install.sh --root "$HOME/audits/VaultAudit" --install-deps
-  bash install.sh --root "$HOME/audits/VaultAudit" --client generic
-  bash install.sh --root "$HOME/audits/VaultAudit" --client none --skip-tests
-
-The installer never asks for wallet keys, mnemonics, RPC credentials, or private reports.
+  bash install.sh --root /full/path/to/audit
+  bash install.sh --root /full/path/to/audit --install-deps
+  bash install.sh --root "/path with spaces/audit" --client generic
+  bash install.sh --root /full/path/to/audit --client none
 EOF
 }
 
-log() { printf '\n[FurryMCP] %s\n' "$*"; }
-fail() { printf '\n[FurryMCP] ERROR: %s\n' "$*" >&2; exit 1; }
-
-while (($#)); do
+ROOT=""
+CLIENT="opencode"
+CONFIG=""
+PREFIX="$HOME/.local"
+INSTALL_DEPS=0
+while [ "$#" -gt 0 ]; do
   case "$1" in
-    --root)
-      (($# >= 2)) || fail "--root needs a path"
-      ROOTS+=("$2")
-      shift 2
-      ;;
-    --client)
-      (($# >= 2)) || fail "--client needs opencode, generic, or none"
-      CLIENT="$2"
-      shift 2
-      ;;
+    --root) ROOT="${2:-}"; shift 2 ;;
+    --client) CLIENT="${2:-}"; shift 2 ;;
+    --config) CONFIG="${2:-}"; shift 2 ;;
+    --prefix) PREFIX="${2:-}"; shift 2 ;;
     --install-deps) INSTALL_DEPS=1; shift ;;
-    --skip-tests) RUN_TESTS=0; shift ;;
-    --install-dir)
-      (($# >= 2)) || fail "--install-dir needs a path"
-      INSTALL_DIR="$2"
-      shift 2
-      ;;
     -h|--help) usage; exit 0 ;;
-    *) fail "unknown option: $1. Run bash install.sh --help" ;;
+    *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+if [ -z "$ROOT" ]; then
+  echo "--root is required" >&2; usage >&2; exit 2
+fi
+case "$CLIENT" in opencode|generic|none) ;; *) echo "Unsupported client: $CLIENT" >&2; exit 2 ;; esac
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
-case "$CLIENT" in opencode|generic|none) ;; *) fail "unsupported client: $CLIENT" ;; esac
-((${#ROOTS[@]} > 0)) || { usage; fail "add at least one --root"; }
-[[ "$(uname -s)" == "Linux" || "$(uname -s)" == "Darwin" ]] || \
-  fail "this installer supports Linux and macOS; use the Windows steps in README.md"
-
-PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-for index in "${!ROOTS[@]}"; do
-  [[ -d "${ROOTS[$index]}" ]] || fail "allowed root is not a directory: ${ROOTS[$index]}"
-  ROOTS[$index]="$(cd -- "${ROOTS[$index]}" && pwd -P)"
-done
-
-as_root() {
-  if [[ "$(id -u)" -eq 0 ]]; then "$@"; elif command -v sudo >/dev/null 2>&1; then sudo "$@"; else
-    fail "administrator access is needed for: $*. Install prerequisites manually or use sudo."
+if ! command -v python3 >/dev/null 2>&1; then
+  if [ "$INSTALL_DEPS" -ne 1 ]; then
+    echo "Python 3 is required. Install it or rerun with --install-deps." >&2; exit 1
   fi
-}
+fi
 
 install_system_deps() {
-  log "Installing basic build prerequisites"
-  if command -v apt-get >/dev/null 2>&1; then
-    as_root apt-get update
-    as_root apt-get install -y git curl python3 build-essential pkg-config ca-certificates
-  elif command -v pacman >/dev/null 2>&1; then
-    as_root pacman -Syu --needed --noconfirm git curl python base-devel ca-certificates
+  if command -v pacman >/dev/null 2>&1; then
+    sudo pacman -Syu --needed --noconfirm base-devel git curl python
+  elif command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y build-essential git curl python3 pkg-config
   elif command -v dnf >/dev/null 2>&1; then
-    as_root dnf install -y git curl python3 gcc gcc-c++ make pkgconf-pkg-config ca-certificates
-  elif [[ "$(uname -s)" == "Darwin" ]]; then
-    xcode-select -p >/dev/null 2>&1 || xcode-select --install || true
-    command -v git >/dev/null 2>&1 && command -v curl >/dev/null 2>&1 && \
-      command -v python3 >/dev/null 2>&1 || \
-      fail "finish the Xcode Command Line Tools installation, then rerun this installer"
+    sudo dnf install -y gcc gcc-c++ make git curl python3 pkgconf-pkg-config
+  elif command -v yum >/dev/null 2>&1; then
+    sudo yum install -y gcc gcc-c++ make git curl python3 pkgconfig
+  elif command -v apk >/dev/null 2>&1; then
+    sudo apk add build-base git curl python3 pkgconf
+  elif command -v brew >/dev/null 2>&1; then
+    brew install git curl python3
   else
-    fail "install Git, curl, Python 3, a C linker, and CA certificates with your package manager"
+    echo "No supported package manager found. Install Git, curl, Python 3, and a C linker." >&2
+    return 1
   fi
 }
+if [ "$INSTALL_DEPS" -eq 1 ]; then
+  install_system_deps
+fi
+command -v python3 >/dev/null 2>&1 || { echo "Python 3 is still unavailable" >&2; exit 1; }
+ROOT="$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).expanduser().resolve(strict=True))' "$ROOT")"
+[ -d "$ROOT" ] || { echo "Audit root is not a directory: $ROOT" >&2; exit 1; }
 
-if ((INSTALL_DEPS)); then install_system_deps; fi
-for command_name in git curl python3; do
-  command -v "$command_name" >/dev/null 2>&1 || \
-    fail "$command_name is missing. Rerun with --install-deps or install it manually."
-done
-command -v cc >/dev/null 2>&1 || command -v clang >/dev/null 2>&1 || \
-  fail "a C linker is missing. Rerun with --install-deps or install your system build tools."
-
-version_at_least() {
-  # Portable numeric comparison; BSD/macOS sort has no -V option.
-  awk -v actual="$1" -v required="$2" 'BEGIN {
-    split(actual, a, "."); split(required, r, ".");
-    for (i = 1; i <= 3; i++) {
-      av = (a[i] == "" ? 0 : a[i]) + 0; rv = (r[i] == "" ? 0 : r[i]) + 0;
-      if (av > rv) exit 0; if (av < rv) exit 1;
-    }
-    exit 0;
-  }'
+version_supported() {
+  python3 - "$1" <<'PY'
+import re, sys
+match = re.search(r"rustc\s+(\d+)\.(\d+)\.(\d+)", sys.argv[1])
+if not match:
+    raise SystemExit(1)
+version = tuple(map(int, match.groups()))
+raise SystemExit(0 if version >= (1, 89, 0) else 1)
+PY
 }
 
-install_rustup() {
+install_rust() {
   if command -v rustup >/dev/null 2>&1; then
-    [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
-    return 0
+    rustup toolchain install 1.89.0 --profile minimal
+    rustup default 1.89.0
+  else
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/furrymcp-rustup-init.sh
+    sh /tmp/furrymcp-rustup-init.sh -y --profile minimal --default-toolchain 1.89.0
   fi
-  log "Installing Rust stable with the official rustup installer"
-  local temporary_dir installer
-  temporary_dir="$(mktemp -d)"
-  installer="$temporary_dir/rustup-init.sh"
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o "$installer"
-  sh "$installer" -y --profile minimal --default-toolchain stable
-  rm -rf -- "$temporary_dir"
-  [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+  [ ! -f "$HOME/.cargo/env" ] || . "$HOME/.cargo/env"
 }
-
-if command -v cargo >/dev/null 2>&1 && command -v rustc >/dev/null 2>&1; then
-  EXISTING_RUST_VERSION="$(rustc --version | awk '{print $2}')"
-  if ! version_at_least "$EXISTING_RUST_VERSION" "1.89.0" && ((INSTALL_DEPS)); then
-    install_rustup
+[ ! -f "$HOME/.cargo/env" ] || . "$HOME/.cargo/env"
+if ! command -v cargo >/dev/null 2>&1 || ! command -v rustc >/dev/null 2>&1 || ! version_supported "$(rustc --version 2>/dev/null || true)"; then
+  if [ "$INSTALL_DEPS" -eq 1 ]; then
+    install_rust
+  else
+    echo "Rust 1.89+ is required. See README.md or rerun with --install-deps." >&2
+    exit 1
   fi
-else
-  ((INSTALL_DEPS)) || fail "Rust/Cargo is missing. Rerun with --install-deps or install Rust 1.89+ from https://rustup.rs/"
-  install_rustup
 fi
-if command -v rustup >/dev/null 2>&1 && ((INSTALL_DEPS)); then
-  rustup update stable
-  rustup default stable >/dev/null
-fi
-RUST_VERSION="$(rustc --version | awk '{print $2}')"
-version_at_least "$RUST_VERSION" "1.89.0" || \
-  fail "Rust $RUST_VERSION is too old; FurryMCP needs 1.89 or newer. Run rustup update stable."
-log "Using $(rustc --version) and $(cargo --version)"
+version_supported "$(rustc --version)" || { echo "Rust 1.89+ is still required" >&2; exit 1; }
 
-cd -- "$PROJECT_DIR"
-BUILD_TARGET_DIR="${CARGO_TARGET_DIR:-$PROJECT_DIR/target}"
-log "Building FurryMCP release binary"
-cargo build --release --locked
-if ((RUN_TESTS)); then
-  log "Running Rust tests"
-  cargo test --locked --all-targets
-fi
+cd "$SCRIPT_DIR"
+echo "==> Running tests"
+cargo test --locked --all-targets
+echo "==> Building release"
+cargo build --locked --release
+TARGET_DIR="${CARGO_TARGET_DIR:-$SCRIPT_DIR/target}"
+case "$TARGET_DIR" in /*) ;; *) TARGET_DIR="$SCRIPT_DIR/$TARGET_DIR" ;; esac
+BINARY="$TARGET_DIR/release/furry-mcp"
+[ -f "$BINARY" ] || { echo "Release binary not found: $BINARY" >&2; exit 1; }
+BIN_DIR="$PREFIX/bin"
+mkdir -p "$BIN_DIR"
+INSTALLED="$BIN_DIR/furry-mcp"
+cp "$BINARY" "$INSTALLED"
+chmod 0755 "$INSTALLED"
+echo "==> Installed $INSTALLED"
 
-mkdir -p -- "$INSTALL_DIR"
-INSTALLED_BINARY="$INSTALL_DIR/furry-mcp"
-install -m 0755 "$BUILD_TARGET_DIR/release/furry-mcp" "$INSTALLED_BINARY"
-"$INSTALLED_BINARY" --help >/dev/null
-log "Installed $INSTALLED_BINARY"
-
-CONFIG_ARGS=(--client "$CLIENT" --binary "$INSTALLED_BINARY")
-for root in "${ROOTS[@]}"; do CONFIG_ARGS+=(--root "$root"); done
-if [[ "$CLIENT" != "none" ]]; then
-  python3 "$PROJECT_DIR/scripts/configure_client.py" "${CONFIG_ARGS[@]}"
+if [ "$CLIENT" != "none" ]; then
+  ARGS=(--client "$CLIENT" --binary "$INSTALLED" --root "$ROOT")
+  if [ -n "$CONFIG" ]; then ARGS+=(--config "$CONFIG"); fi
+  python3 "$SCRIPT_DIR/scripts/configure_client.py" "${ARGS[@]}"
 fi
 
 cat <<EOF
 
-[FurryMCP] Installation finished.
+FurryMCP is ready.
+Binary: $INSTALLED
+Allowed audit root: $ROOT
+Client: $CLIENT
 
-Binary: $INSTALLED_BINARY
-Allowed root(s): ${ROOTS[*]}
-MCP tools: 31
-ZIION catalog: 143 official entries in 14 categories
+Restart/reload your MCP client, then ask:
+  Call workspace_status and knowledge_status. Do not scan anything yet.
 
-Next steps:
-EOF
-if [[ "$CLIENT" == "opencode" ]]; then
-  cat <<'EOF'
-  1. Restart OpenCode.
-  2. Start a new session in your authorized audit project.
-  3. Ask: "Call workspace_status, then ziion_doctor. Do not scan anything yet."
-  4. Browse tools with: "Call ziion_inventory with limit 200."
-EOF
-elif [[ "$CLIENT" == "generic" ]]; then
-  cat <<'EOF'
-  1. Merge the printed generic mcpServers object into your MCP client.
-  2. Restart the client.
-  3. Ask it to call workspace_status and ziion_doctor.
-EOF
-else
-  printf '  Binary path for your MCP client: %s\n' "$INSTALLED_BINARY"
-  printf '  Add --allowed-root before each audit folder. See README.md for JSON examples.\n'
-fi
-cat <<'EOF'
+Local RAG/graph/management state will be stored privately under:
+  $ROOT/.furrymcp/state/
 
-Use a disposable VM for unknown project code. Keep validation local and reports private.
+Use a disposable VM/container for unknown project code. Do not ingest secrets.
 EOF

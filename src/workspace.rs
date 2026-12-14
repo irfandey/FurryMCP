@@ -23,6 +23,9 @@ const IGNORED_DIRECTORIES: &[&str] = &[
     "target",
 ];
 const SOURCE_EXTENSIONS: &[&str] = &["sol", "vy", "move", "rs"];
+const DOCUMENT_EXTENSIONS: &[&str] = &[
+    "sol", "vy", "move", "rs", "md", "markdown", "txt", "json", "jsonl", "toml", "yaml", "yml",
+];
 const PROJECT_FILES: &[&str] = &[
     "Anchor.toml",
     "Move.toml",
@@ -48,7 +51,7 @@ pub struct SourceFile {
 
 pub type SolidityFile = SourceFile;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct SkippedFile {
     pub path: String,
     pub reason: String,
@@ -119,6 +122,125 @@ impl Workspace {
     pub fn read_source(&self, input: &str) -> Result<(PathBuf, String), String> {
         let path = self.resolve_source_file(input)?;
         self.read_bounded(path)
+    }
+
+    /// Read a UTF-8 document for local retrieval. This is deliberately separate from
+    /// read_source so Markdown, policies, and JSON never weaken source-only APIs.
+    pub fn read_document(&self, input: &str) -> Result<(PathBuf, String), String> {
+        let path = self.resolve(input)?;
+        if !path.is_file() {
+            return Err(format!("not a file: {}", self.display_path(&path)));
+        }
+        if document_language(&path).is_none() {
+            return Err(format!(
+                "unsupported document extension for {}; expected source, Markdown, text, JSON, TOML, or YAML",
+                self.display_path(&path)
+            ));
+        }
+        self.read_bounded(path)
+    }
+
+    pub fn collect_document_files(
+        &self,
+        input: &str,
+        max_files: usize,
+    ) -> Result<FileCollection, String> {
+        let root = self.resolve(input)?;
+        let mut collection = FileCollection::default();
+        if root.is_file() {
+            self.push_document(&root, &mut collection)?;
+            return Ok(collection);
+        }
+        let walker = WalkDir::new(&root)
+            .follow_links(false)
+            .into_iter()
+            .filter_entry(|entry| !is_ignored(entry));
+        for entry in walker {
+            let entry = match entry {
+                Ok(entry) => entry,
+                Err(error) => {
+                    collection.skipped.push(SkippedFile {
+                        path: error
+                            .path()
+                            .map(|path| self.display_path(path))
+                            .unwrap_or_else(|| "<unknown>".into()),
+                        reason: error.to_string(),
+                    });
+                    continue;
+                }
+            };
+            if !entry.file_type().is_file() || entry.file_type().is_symlink() {
+                continue;
+            }
+            if document_language(entry.path()).is_none() {
+                continue;
+            }
+            if collection.files.len() >= max_files.clamp(1, 500) {
+                collection.truncated = true;
+                break;
+            }
+            if let Err(reason) = self.push_document(entry.path(), &mut collection) {
+                collection.skipped.push(SkippedFile {
+                    path: self.display_path(entry.path()),
+                    reason,
+                });
+            }
+        }
+        collection
+            .files
+            .sort_by(|left, right| left.display_path.cmp(&right.display_path));
+        Ok(collection)
+    }
+
+    /// Return a stable root index and relative path without exposing host-specific
+    /// absolute paths in persisted citations.
+    pub fn path_identity(&self, path: &Path) -> Result<(usize, String), String> {
+        for (index, root) in self.roots.iter().enumerate() {
+            if let Ok(relative) = path.strip_prefix(root) {
+                return Ok((index, relative.display().to_string()));
+            }
+        }
+        Err("cannot create a citation outside configured roots".into())
+    }
+
+    /// Create only FurryMCP's private mutable-state directory. Generated reports
+    /// and PoCs continue to use create_new and are never overwritten.
+    pub fn state_directory(&self) -> Result<PathBuf, String> {
+        let metadata_directory = self.roots[0].join(".furrymcp");
+        let state_directory = metadata_directory.join("state");
+        for directory in [&metadata_directory, &state_directory] {
+            match fs::symlink_metadata(directory) {
+                Ok(metadata) => {
+                    if metadata.file_type().is_symlink() || !metadata.is_dir() {
+                        return Err(format!(
+                            "state directory must be a real directory, not a symlink or file: {}",
+                            directory.display()
+                        ));
+                    }
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                    fs::create_dir(directory).map_err(|create_error| {
+                        format!("cannot create {}: {create_error}", directory.display())
+                    })?;
+                }
+                Err(error) => {
+                    return Err(format!("cannot inspect {}: {error}", directory.display()));
+                }
+            }
+            let canonical = directory
+                .canonicalize()
+                .map_err(|error| format!("cannot verify state directory: {error}"))?;
+            self.ensure_confined(&canonical)?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                fs::set_permissions(&canonical, fs::Permissions::from_mode(0o700))
+                    .map_err(|error| format!("cannot restrict state directory: {error}"))?;
+            }
+        }
+        state_directory
+            .canonicalize()
+            .map_err(|error| error.to_string())
     }
 
     fn read_bounded(&self, path: PathBuf) -> Result<(PathBuf, String), String> {
@@ -263,52 +385,6 @@ impl Workspace {
         Ok(canonical)
     }
 
-    pub fn create_new_directory(&self, input: &Path) -> Result<PathBuf, String> {
-        if input.as_os_str().is_empty() || input.to_string_lossy().contains('\0') {
-            return Err("output directory cannot be empty or contain a NUL byte".into());
-        }
-        let supplied = if input.is_absolute() {
-            input.to_path_buf()
-        } else {
-            self.roots[0].join(input)
-        };
-        let candidate = normalize_lexical(&supplied)?;
-        if candidate.exists() {
-            return Err(format!(
-                "refusing to replace existing output directory: {}",
-                self.display_path(&candidate)
-            ));
-        }
-        let parent = candidate
-            .parent()
-            .ok_or_else(|| "output directory has no parent".to_string())?;
-        let mut ancestor = parent;
-        while !ancestor.exists() {
-            ancestor = ancestor
-                .parent()
-                .ok_or_else(|| "output directory has no existing ancestor".to_string())?;
-        }
-        self.ensure_confined(
-            &ancestor
-                .canonicalize()
-                .map_err(|error| format!("cannot access output directory ancestor: {error}"))?,
-        )?;
-        fs::create_dir_all(parent)
-            .map_err(|error| format!("cannot create output parent directory: {error}"))?;
-        self.ensure_confined(
-            &parent
-                .canonicalize()
-                .map_err(|error| format!("cannot access output parent directory: {error}"))?,
-        )?;
-        fs::create_dir(&candidate)
-            .map_err(|error| format!("cannot create new output directory: {error}"))?;
-        let canonical = candidate
-            .canonicalize()
-            .map_err(|error| format!("cannot verify output directory: {error}"))?;
-        self.ensure_confined(&canonical)?;
-        Ok(canonical)
-    }
-
     pub fn display_path(&self, path: &Path) -> String {
         for root in self.roots.iter() {
             if let Ok(relative) = path.strip_prefix(root) {
@@ -370,6 +446,32 @@ impl Workspace {
         });
         Ok(())
     }
+
+    fn push_document(&self, path: &Path, collection: &mut FileCollection) -> Result<(), String> {
+        let canonical = path
+            .canonicalize()
+            .map_err(|error| format!("cannot canonicalize path: {error}"))?;
+        self.ensure_confined(&canonical)?;
+        let language = document_language(&canonical)
+            .ok_or_else(|| "not a supported retrieval document".to_string())?;
+        let metadata = fs::symlink_metadata(&canonical).map_err(|error| error.to_string())?;
+        if metadata.file_type().is_symlink() || !metadata.is_file() {
+            return Err("retrieval documents must be real files, not symlinks".into());
+        }
+        if metadata.len() > self.max_source_bytes as u64 {
+            return Err(format!(
+                "file exceeds the {} byte limit",
+                self.max_source_bytes
+            ));
+        }
+        collection.files.push(SourceFile {
+            display_path: self.display_path(&canonical),
+            path: canonical,
+            size_bytes: metadata.len(),
+            language: language.into(),
+        });
+        Ok(())
+    }
 }
 
 fn is_wanted_file(path: &Path, multichain: bool) -> bool {
@@ -393,6 +495,25 @@ pub fn language_for(path: &Path) -> Option<&'static str> {
         Some("rs") => Some("rust"),
         _ => None,
     }
+}
+
+pub fn document_language(path: &Path) -> Option<&'static str> {
+    let extension = path.extension()?.to_str()?.to_ascii_lowercase();
+    if !DOCUMENT_EXTENSIONS.contains(&extension.as_str()) {
+        return None;
+    }
+    Some(match extension.as_str() {
+        "sol" => "solidity",
+        "vy" => "vyper",
+        "move" => "move",
+        "rs" => "rust",
+        "md" | "markdown" => "markdown",
+        "txt" => "text",
+        "json" | "jsonl" => "json",
+        "toml" => "toml",
+        "yaml" | "yml" => "yaml",
+        _ => unreachable!(),
+    })
 }
 
 fn normalize_lexical(path: &Path) -> Result<PathBuf, String> {
